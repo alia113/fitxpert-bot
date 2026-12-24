@@ -1293,7 +1293,8 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
         .filter(function (h) { return !used.length || used.indexOf(h.chunk.n) > -1; })
         .map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
       if (!sources.length) sources = res.hits.slice(0, 2).map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
-      var vids = videosFor(used.length ? used : [res.hits[0].chunk.n]);
+      /* Rank by the retrieved order (most relevant first), not the order the answer listed them. */
+      var vids = videosFor(sources.length ? sources.map(function (s) { return s.n; }) : [res.hits[0].chunk.n]);
       addBot(mdLite(answer), { ar: ar, sources: sources, videos: vids });
     }).catch(function () {
       t.remove();
