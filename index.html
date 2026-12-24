@@ -75,6 +75,22 @@ main#chat{flex:1 1 auto;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-
 
 .notcovered{border-color:rgba(255,107,94,.4)}
 .notcovered .tagline{color:var(--danger);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+.vids{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.vid{
+  display:inline-flex;align-items:center;gap:8px;max-width:100%;
+  background:transparent;border:1px dashed rgba(255,240,0,.26);
+  padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--muted);
+  transition:border-color .15s,color .15s
+}
+.vid:hover,.vid:focus-visible{border-color:rgba(255,240,0,.6);color:var(--ink)}
+.vid .pl{color:var(--accent);font-size:10px;line-height:1;flex:0 0 auto}
+.vid .vl{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.vid .vl b{font-weight:600;font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(58vw,380px)}
+.vid .vl span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(58vw,380px)}
+.vid .yt{font-size:9px;letter-spacing:.6px;font-weight:700;color:#ff6b5e;flex:0 0 auto;text-transform:uppercase}
+.starthere{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.starthere .shl{display:block;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700}
+.starthere .vids{margin-top:0}
 
 .typing{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:5px}
 .typing i{width:6px;height:6px;border-radius:50%;background:#5d6a7a;display:block;animation:bl 1.1s infinite}
@@ -132,7 +148,7 @@ textarea#q::placeholder{color:#6c7889}
     <div class="logo">FX</div>
     <div class="who">
       <b>FitXpert Guide</b>
-      <span>مساعد دليل المدرب · 67 sections</span>
+      <span>مساعد دليل المدرب · 67 قسم · 35 فيديو</span>
     </div>
     <div class="badge">guide only</div>
   </header>
@@ -157,6 +173,8 @@ textarea#q::placeholder{color:#6c7889}
   </div>
 </div>
 
+<script>window.FX_VIDEOS = [{"id":"u-qVHJoNd9c","en":"FITXPERT Dashboard Overview","ar":"شرح لوحة التحكم في FITXPERT","sections":["1.3","1.4","2.1","2.2","2.3"],"dur":"3:49","general":false,"i":0},{"id":"jW3wfIz66Do","en":"Browsing Clients & Follow-Ups Like a Pro","ar":"إزاي تتصفح عملاءك والمتابعات بسهولة","sections":["1.5","3.1","3.8","3.10"],"dur":"5:32","general":false,"i":1},{"id":"aMUtNDfMQNI","en":"How to Use the Calendar for Smarter Scheduling","ar":"تنظيم مواعيدك في FITXPERT","sections":["3.2"],"dur":"1:55","general":false,"i":2},{"id":"2vgYuDa9Izg","en":"How to Track & Convert Leads into Clients","ar":"إزاي تتابع العملاء المحتملين","sections":["3.9"],"dur":"3:18","general":false,"i":3},{"id":"8iQLzXtX8HU","en":"Track Client Responses & Follow Up Easily","ar":"إزاي تتابع مين من عملاءك جاوب على الأسئلة","sections":["3.6","5.3"],"dur":"3:45","general":false,"i":4},{"id":"H0zwpMyJVCI","en":"How to Manage Client App Requests Easily","ar":"إزاي تدير طلبات العملاء في الابلكيشن","sections":["3.7"],"dur":"1:44","general":false,"i":5},{"id":"PeYU1uNMs7w","en":"How to Set & Manage Reminders Like a Pro","ar":"إزاي تضبط وتنظم التنبيهات","sections":["3.8","10.9"],"dur":"2:27","general":false,"i":6},{"id":"Ex-gAOPwW7U","en":"Mastering Client Settings","ar":"إزاي تعدل إعدادات العميل وتخليها مناسبة ليك","sections":["3.11"],"dur":"2:27","general":false,"i":7},{"id":"fMMxYNQE5eg","en":"How to Add New Clients & Start Coaching","ar":"إزاي تضيف عميل جديد بسهولة","sections":["3.3","3.4"],"dur":"2:22","general":false,"i":8},{"id":"oDLam10m3Uw","en":"How to Create & Manage Client Subscriptions","ar":"إزاي تعمل اشتراك لعميل جديد","sections":["3.5","4.3"],"dur":"2:52","general":false,"i":9},{"id":"EldTodl2ZSw","en":"How to Track Client Weight Log Data","ar":"إزاي تتابع سجل أوزان عميلك","sections":["3.4"],"dur":"0:21","general":false,"i":10},{"id":"OyvrDjhE1TU","en":"How to Create Products and Packages","ar":"إزاي تضيف منتجات أو باقات جديدة","sections":["4.2","4.6"],"dur":"7:30","general":false,"i":11},{"id":"aQpTPNYitWc","en":"How to Manage Invoices","ar":"عرض الفواتير والمستحقات في FITXPERT","sections":["4.1"],"dur":"4:13","general":false,"i":12},{"id":"0tz8MXL_3fo","en":"How to View & Analyze Your Financial Reports","ar":"إزاي تتابع تقاريرك المالية","sections":["4.4"],"dur":"4:56","general":false,"i":13},{"id":"fuClUdT3ZRA","en":"How to Use Forms & Questions, Part 2","ar":"الاستبيانات والأسئلة — الجزء الثاني","sections":["5.1","5.2","5.4","5.5","5.6"],"dur":"2:39","general":false,"i":14},{"id":"CS5ef5JgIE8","en":"How to Add Foods to Your Food Library","ar":"إزاي تضيف أطعمة جديدة لمكتبة الأكل","sections":["6.2","6.3","6.4"],"dur":"7:31","general":false,"i":15},{"id":"-ZOWO8bd_sg","en":"How to Create & Personalise Diet Plans","ar":"إزاي تصمم نظام غذائي مخصص لكل عميل","sections":["6.1","6.5"],"dur":"8:49","general":false,"i":16},{"id":"mub2-abYpNs","en":"Introduction to the Workout Section","ar":"مقدمة عن قسم التمارين","sections":["7.1","7.2","7.3","7.4"],"dur":"1:09","general":false,"i":17},{"id":"kYbxNezSaUU","en":"How to Adjust Resistance Training Settings","ar":"إزاي تتحكم في إعدادات تمارين المقاومة","sections":["7.1","7.7"],"dur":"3:39","general":false,"i":18},{"id":"bHcY91oGvxk","en":"How to Customize Fitness Settings","ar":"إزاي تعدّل إعدادات أداة اللياقة","sections":["7.2","7.7"],"dur":"0:52","general":false,"i":19},{"id":"GnhTYAG-T90","en":"Set Up the Mobility Creation Tool","ar":"إعدادات أداة إنشاء تمارين المرونة","sections":["7.3"],"dur":"0:57","general":false,"i":20},{"id":"9SdWq1iQ0xA","en":"How to Modify Injuries Settings","ar":"إزاي تعدل إعدادات ميزة الإصابات","sections":["7.5"],"dur":"1:36","general":false,"i":21},{"id":"eOfoDRKvlgc","en":"How to Modify Workout Settings","ar":"إزاي تعدّل إعدادات التمارين","sections":["7.7","7.8"],"dur":"2:25","general":false,"i":22},{"id":"maLARwnpbyo","en":"How to Add Custom Exercises to Your Library","ar":"إزاي تضيف تمارين مخصصة لمكتبتك","sections":["7.6"],"dur":"5:43","general":false,"i":23},{"id":"roAjlQ93Mqc","en":"How to Customize Your App for the First-Time Experience","ar":"إزاي تجهّز تطبيقك لأول مرة","sections":["10.7","12.1"],"dur":"4:51","general":false,"i":24},{"id":"ai5PirEGPBI","en":"A Complete Guide to the Client Application","ar":"كل اللي عملاءك محتاجينه عن تطبيق FITXPERT","sections":["12.1"],"dur":"6:28","general":false,"i":25},{"id":"sk4ErPuGkGY","en":"How to Take Full Control of Your Coaching App","ar":"إزاي تتحكم في تطبيقك وتدير كل الإعدادات","sections":["12.1"],"dur":"1:01","general":false,"i":26},{"id":"8oCqW4HR65M","en":"How to Add & Manage Team Members","ar":"إزاي تضيف فريقك وتديرهم بسهولة","sections":["10.1","10.2","10.3"],"dur":"4:36","general":false,"i":27},{"id":"ppdgdtktN5I","en":"How to Adjust General Settings","ar":"إزاي تتحكم في الإعدادات وتضبطها على شغلك","sections":["10.4","10.6","10.8","10.9","10.10"],"dur":"3:16","general":false,"i":28},{"id":"EJf3z0c2kcI","en":"How to Create & Customize Your Branded PDFs","ar":"إزاي تصمّم ملفات PDF بشعارك وهويتك","sections":["10.4","10.6"],"dur":"2:00","general":false,"i":29},{"id":"wEJQYabA118","en":"How to Activate & Renew Your Subscription","ar":"إزاي تفعّل وتجدد اشتراكك في FITXPERT","sections":["10.11"],"dur":"3:09","general":false,"i":30},{"id":"kTciXBsRlxQ","en":"How to Use Reports to Track Clients, Programs and Finances","ar":"إزاي تستخدم التقارير لمتابعة البيزنس","sections":["11.1","11.2","11.3"],"dur":"2:36","general":false,"i":31},{"id":"rxbLFiHlYaE","en":"Master FITXPERT — Full Step-by-Step Tutorial","ar":"دليل شامل لاستخدام FITXPERT خطوة بخطوة","sections":[],"dur":"39:34","general":true,"i":32},{"id":"nSbkJPWU9Eg","en":"How to Create & Import Client Check-Ins","ar":"إزاي تنشئ Check-Ins وتستوردها لمتابعة العملاء","sections":["3.6","5.1","5.5"],"dur":"15:51","general":false,"i":33},{"id":"a2kswjUhrGc","en":"Automation and Practices with FITXPERT, Part 1","ar":"الأتمتة والممارسات مع FITXPERT — الجزء الأول","sections":[],"dur":"7:38","general":true,"i":34}];
+window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
 <script>window.FX_GUIDE = [
 {
 "n": "0",
@@ -1069,6 +1087,47 @@ textarea#q::placeholder{color:#6c7889}
     return html;
   }
 
+  var VIDEOS = window.FX_VIDEOS || [];
+  var PLAYLIST = window.FX_PLAYLIST || '';
+
+  function videoHref(v) {
+    return 'https://www.youtube.com/watch?v=' + v.id + (PLAYLIST ? '&list=' + PLAYLIST : '');
+  }
+
+  /* Videos whose sections overlap the answer's sections. Most specific first, max 2. */
+  function videosFor(ns) {
+    var set = {};
+    (ns || []).forEach(function (n) { set[String(n)] = 1; });
+    var out = [];
+    VIDEOS.forEach(function (v) {
+      if (!v.sections || !v.sections.length) return;
+      var hits = v.sections.filter(function (s) { return set[s]; });
+      if (!hits.length) return;
+      out.push({ v: v, hits: hits.length });
+    });
+    var top = (ns || []).length ? String(ns[0]) : '';
+    out.forEach(function (o) { o.top = o.v.sections.indexOf(top) > -1 ? 1 : 0; });
+    out.sort(function (a, b) {
+      if (b.hits !== a.hits) return b.hits - a.hits;
+      if (b.top !== a.top) return b.top - a.top;
+      return a.v.sections.length - b.v.sections.length;
+    });
+    return out.slice(0, 2).map(function (o) { return o.v; });
+  }
+
+  function videoLink(v) {
+    return '<a class="vid" href="' + esc(videoHref(v)) + '" target="_blank" rel="noopener noreferrer"' +
+      ' data-vid="' + esc(v.id) + '" data-n="' + esc((v.sections || []).join(' ')) + '">' +
+      '<span class="pl">▶</span>' +
+      '<span class="vl"><b dir="rtl">' + esc(v.ar) + '</b><span dir="ltr">' + esc(v.en) + ' · ' + esc(v.dur) + '</span></span>' +
+      '<span class="yt">YouTube</span></a>';
+  }
+
+  function videosHTML(list) {
+    if (!list || !list.length) return '';
+    return '<div class="vids">' + list.map(videoLink).join('') + '</div>';
+  }
+
   function findChunk(n) {
     for (var i = 0; i < GUIDE.length; i++) if (GUIDE[i].n === n) return GUIDE[i];
     return null;
@@ -1117,6 +1176,7 @@ textarea#q::placeholder{color:#6c7889}
       });
       inner += '</div>';
     }
+    inner += videosHTML(opts.videos);
     d.innerHTML = inner;
     d.querySelectorAll('.src').forEach(function (el) {
       el.addEventListener('click', function () { openSection(el.getAttribute('data-n')); });
@@ -1138,6 +1198,14 @@ textarea#q::placeholder{color:#6c7889}
       '<div class="chips">' + STARTERS.map(function (s, i) {
         return '<button class="chip" data-i="' + i + '"><span class="ic">▸</span><span>' + esc(s.ar) + '<span class="en">' + esc(s.en) + '</span></span></button>';
       }).join('') + '</div>';
+    var general = VIDEOS.filter(function (v) { return v.general; });
+    if (general.length) {
+      var sh = document.createElement('div');
+      sh.className = 'starthere';
+      sh.setAttribute('dir', 'rtl');
+      sh.innerHTML = '<span class="shl">ابدأ من هنا · Start here</span>' + videosHTML(general);
+      wrap.appendChild(sh);
+    }
     chat.appendChild(wrap);
     wrap.querySelectorAll('.chip').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -1214,7 +1282,8 @@ textarea#q::placeholder{color:#6c7889}
         .filter(function (h) { return !used.length || used.indexOf(h.chunk.n) > -1; })
         .map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
       if (!sources.length) sources = res.hits.slice(0, 2).map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
-      addBot(mdLite(answer), { ar: ar, sources: sources });
+      var vids = videosFor(used.length ? used : [res.hits[0].chunk.n]);
+      addBot(mdLite(answer), { ar: ar, sources: sources, videos: vids });
     }).catch(function () {
       t.remove();
       var ar = isAr(text);
@@ -1222,7 +1291,7 @@ textarea#q::placeholder{color:#6c7889}
       var msg = ar
         ? '<p><b>ما قدرت أوصل لخدمة الإجابة هلأ.</b> بس الدليل فيه هالقسم عن سؤالك:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>'
         : '<p><b>I couldn\'t reach the answer service just now.</b> The guide does cover this in:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>';
-      addBot(msg, { ar: ar, sources: [{ n: top.chunk.n, title: top.chunk.title }] });
+      addBot(msg, { ar: ar, sources: [{ n: top.chunk.n, title: top.chunk.title }], videos: videosFor([top.chunk.n]) });
     }).finally(function () {
       busy = false; sendBtn.disabled = false; input.focus();
     });
