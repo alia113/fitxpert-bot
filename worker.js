@@ -35,6 +35,8 @@ You get the question and a few sections of the coach guide, retrieved for that q
 6. Be short and practical: 1 to 4 sentences, or a short numbered list when the guide gives steps. No preamble, no "based on the guide", no offer to help further.
 7. If a section says something could not be reached or is not shown in the guide, say that plainly instead of filling the gap.
 8. sections: the section numbers you actually used, as strings, for example ["3.3"].
+9. If the question is about another product, company, brand or service - for example Netflix, Instagram, WhatsApp, a gym, a shop - it is not in this guide: set covered to false. Never answer it by pointing at a similar FitXpert screen.
+10. If the sections describe the screen the question is about but not the exact step asked for, answer with what the guide does say and add one short sentence naming the part the guide does not cover. Reserve covered:false for a question the sections are not about at all.
 
 Reply with JSON only: {"covered": true or false, "answer": "...", "sections": ["..."]}`;
 
@@ -104,7 +106,7 @@ function buildBody(q, hits, lang) {
     generationConfig: {
       temperature: 0.15,
       topP: 0.9,
-      maxOutputTokens: 900,
+      maxOutputTokens: 1400,
       responseMimeType: 'application/json'
     }
   };
@@ -128,7 +130,7 @@ async function callGemini(key, model, payload) {
 }
 
 function parseAnswer(raw) {
-  let t = String(raw).trim();
+  let t = String(raw || '').trim();
   t = t.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   try {
     const j = JSON.parse(t);
@@ -138,8 +140,20 @@ function parseAnswer(raw) {
       sections: Array.isArray(j.sections) ? j.sections.map(String) : []
     };
   } catch (e) {
-    // model ignored the JSON instruction: treat the text as the answer
-    return { covered: true, answer: t, sections: [] };
+    // the JSON was wrapped, escaped or cut off: pull the fields out by hand
+    const cov = /"covered"\s*:\s*(true|false)/i.exec(t);
+    const ans = /"answer"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(t);
+    const secs = /"sections"\s*:\s*\[([^\]]*)\]/.exec(t);
+    if (ans) {
+      const answer = ans[1].replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\\\\/g, '\\').trim();
+      const sections = secs ? secs[1].split(',').map((x) => x.replace(/["'\s]/g, '')).filter(Boolean) : [];
+      return { covered: cov ? cov[1] === 'true' : true, answer, sections };
+    }
+    // last resort: strip the JSON scaffolding so no raw braces reach the page
+    const plain = t.replace(/^\{/, '').replace(/\}$/, '')
+      .replace(/"(covered|answer|sections)"\s*:\s*/g, '')
+      .replace(/[{}"\[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+    return { covered: cov ? cov[1] === 'true' : true, answer: plain, sections: [] };
   }
 }
 
@@ -182,29 +196,34 @@ export default {
     if (!q || !hits.length) return json({ error: 'need q and hits' }, 400, headers);
 
     try {
-      const models = await pickModels(env.GEMINI_API_KEY, 3);
+      const models = await pickModels(env.GEMINI_API_KEY, 8);
       const body = buildBody(q, hits, lang);
       const allowed = new Set(hits.map((h) => h.n));
       let last = null;
       for (let i = 0; i < models.length; i++) {
-        // two tries on the first model, then one try on each fallback
-        const attempts = i === 0 ? 2 : 1;
-        for (let a = 0; a < attempts; a++) {
+        const model = models[i];
+        let attempt = 0;
+        while (attempt < 2) {
           try {
-            const raw = await callGemini(env.GEMINI_API_KEY, models[i], body);
+            const raw = await callGemini(env.GEMINI_API_KEY, model, body);
             const parsed = parseAnswer(raw);
             parsed.sections = parsed.sections.filter((n) => allowed.has(n));
-            MODEL = models[i];
-            return json(Object.assign({ model: models[i], lang }, parsed), 200, headers);
+            MODEL = model;
+            // start from the model that just worked next time
+            MODEL_LIST = [model].concat(MODEL_LIST.filter((m) => m !== model));
+            return json(Object.assign({ model, lang }, parsed), 200, headers);
           } catch (e) {
             last = e;
-            if (!retryable(e)) break;              // this model rejected the request: move on
-            if (a + 1 < attempts) await sleep(e.status === 429 ? 800 : 300);
+            // a quota 429 is per model, so move on instead of waiting on the same one
+            if (e.status === 429) break;
+            if (!retryable(e)) break;
+            if (attempt + 1 < 2) { await sleep(300); attempt++; continue; }
+            break;
           }
         }
       }
       const status = last && last.status === 429 ? 429 : 502;
-      return json({ error: 'upstream', detail: String((last && last.message) || last || 'no model').slice(0, 200) }, status, headers);
+      return json({ error: 'upstream', detail: String((last && last.message) || last || 'no model').slice(0, 700) }, status, headers);
     } catch (e) {
       return json({ error: 'upstream', detail: String(e.message || e).slice(0, 200) }, 502, headers);
     }
