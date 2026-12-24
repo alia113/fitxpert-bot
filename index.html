@@ -1301,6 +1301,10 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     var t = addTyping();
 
     var res = FXCore.retrieve(GUIDE, text);
+    /* send the model only the sections close to the best match, so weak hits
+       cannot drag an answer off course */
+    var best = res.hits.length ? res.hits[0].score : 0;
+    var send = res.hits.filter(function (h) { return h.score >= best * 0.25; }).slice(0, 3);
 
     if (!res.covered) {
       t.remove(); busy = false; sendBtn.disabled = false;
@@ -1308,7 +1312,7 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
       return;
     }
 
-    callAPI(text, res.hits).then(function (j) {
+    callAPI(text, send.length ? send : res.hits).then(function (j) {
       t.remove();
       var ar = isAr(text) || j.lang === 'ar';
       if (j && j.covered === false) {
