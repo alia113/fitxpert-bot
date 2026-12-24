@@ -77,11 +77,29 @@ async function listModels(key) {
     .filter((n) => /gemini/.test(n) && /flash/.test(n));
 }
 
+/* Fast models first: the bot answers in a sentence or two, so a thinking model
+   costs latency without buying accuracy. Anything listed here outranks the rest. */
+const PREFERRED = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-2.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash',
+  'gemini-flash-latest'
+];
+
+function preferenceScore(name) {
+  const i = PREFERRED.indexOf(name);
+  if (i > -1) return 1000 - i;
+  return versionScore(name);
+}
+
 async function pickModels(key, want) {
   if (!MODEL_LIST.length) {
     const names = await listModels(key);
     if (!names.length) throw new Error('no model');
-    names.sort((a, b) => versionScore(b) - versionScore(a));
+    names.sort((a, b) => preferenceScore(b) - preferenceScore(a));
     MODEL_LIST = names.slice(0, Math.max(3, want));
   }
   return MODEL_LIST.slice(0, want);
