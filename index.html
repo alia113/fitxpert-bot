@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>FitXpert Guide Bot — مساعد دليل المدرب</title>
+<style>:root{
+  --bg:#07090d;
+  --bg2:#0c0f14;
+  --card:#12161d;
+  --card2:#171c24;
+  --line:#232a34;
+  --ink:#f2f4f7;
+  --muted:#93a0ae;
+  --accent:#fff000;
+  --accent-dim:rgba(255,240,0,.14);
+  --danger:#ff6b5e;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#151a22 0%,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:0 auto;position:relative}
+
+header.bar{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  padding-top:max(12px,env(safe-area-inset-top));
+  background:rgba(7,9,13,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex:0 0 auto;
+}
+.logo{
+  width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--accent);color:#000;font-weight:800;font-size:15px;letter-spacing:-.5px;
+  box-shadow:0 6px 18px rgba(255,240,0,.18);
+}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:15.5px;font-weight:700;letter-spacing:.2px}
+.who span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{
+  font-size:11px;color:var(--accent);border:1px solid rgba(255,240,0,.35);background:var(--accent-dim);
+  padding:4px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto;font-weight:600
+}
+
+main#chat{flex:1 1 auto;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+
+.msg{max-width:min(88%,620px);padding:11px 14px;border-radius:var(--radius);font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--accent);color:#0a0a0a;border-bottom-right-radius:6px;font-weight:500}
+.msg[dir="rtl"]{text-align:right}
+.me[dir="rtl"]{border-bottom-right-radius:var(--radius);border-bottom-left-radius:6px}
+.bot[dir="rtl"]{border-bottom-left-radius:var(--radius);border-bottom-right-radius:6px}
+
+.bot h4{margin:0 0 6px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.answer p{margin:0 0 9px}
+.answer p:last-child{margin-bottom:0}
+.answer ol,.answer ul{margin:6px 0 9px;padding-inline-start:20px}
+.answer li{margin:3px 0}
+.answer b,.answer strong{color:#fff}
+.answer code{background:#000;padding:1px 5px;border-radius:5px;font-size:13px}
+
+.sources{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.src{
+  font-size:12px;color:var(--ink);background:var(--card2);border:1px solid var(--line);
+  padding:5px 10px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center
+}
+.src:hover{border-color:rgba(255,240,0,.5)}
+.src b{color:var(--accent);font-weight:700}
+
+.notcovered{border-color:rgba(255,107,94,.4)}
+.notcovered .tagline{color:var(--danger);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+
+.typing{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:5px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#5d6a7a;display:block;animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+.empty{padding:10px 2px 0;display:flex;flex-direction:column;gap:14px}
+.hello{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.hello h3{margin:0 0 6px;font-size:17px}
+.hello p{margin:0;color:var(--muted);font-size:14px}
+.hello p+p{margin-top:6px}
+.hello .ar{direction:rtl;text-align:right}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{
+  text-align:start;background:var(--card2);color:var(--ink);border:1px solid var(--line);
+  border-radius:14px;padding:13px 15px;font-size:14.5px;cursor:pointer;font-family:inherit;
+  display:flex;gap:10px;align-items:center;transition:border-color .15s,transform .1s
+}
+.chip:hover{border-color:rgba(255,240,0,.55)}
+.chip:active{transform:scale(.99)}
+.chip span.ic{color:var(--accent);font-size:15px;flex:0 0 auto}
+.chip .en{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+footer.composer{
+  flex:0 0 auto;padding:10px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom));
+  background:rgba(7,9,13,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)
+}
+.form{display:flex;gap:9px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 7px 7px 14px}
+.form:focus-within{border-color:rgba(255,240,0,.45)}
+textarea#q{
+  flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:15.5px;
+  resize:none;max-height:120px;padding:8px 0;line-height:1.45;font-family:inherit
+}
+textarea#q::placeholder{color:#6c7889}
+#send{
+  width:42px;height:42px;border-radius:12px;border:0;background:var(--accent);color:#000;font-size:18px;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto
+}
+#send:disabled{opacity:.45;cursor:default}
+.hint{font-size:11.5px;color:#6c7889;text-align:center;margin-top:7px}
+
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:50;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .panel{background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:760px;max-height:82dvh;display:flex;flex-direction:column}
+.sheet .head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet .head b{flex:1;font-size:15px}
+.sheet .head button{background:var(--card2);border:1px solid var(--line);color:var(--ink);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+.sheet .body{overflow-y:auto;padding:16px;font-size:14.5px;color:#dfe4ea;white-space:pre-wrap}
+.sheet .body h4{color:var(--accent);font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="logo">FX</div>
+    <div class="who">
+      <b>FitXpert Guide</b>
+      <span>مساعد دليل المدرب · 67 sections</span>
+    </div>
+    <div class="badge">guide only</div>
+  </header>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <footer class="composer">
+    <div class="form">
+      <textarea id="q" rows="1" placeholder="اسأل عن أي شاشة أو خطوة… / Ask about any screen or step…" autocomplete="off"></textarea>
+      <button id="send" aria-label="Send">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+    <div class="hint">الإجابات من دليل FitXpert للمدربين فقط · Answers come only from the coach guide</div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <div class="head"><b id="sheetTitle"></b><button id="sheetClose" aria-label="Close">✕</button></div>
+    <div class="body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>window.FX_GUIDE = [
+{
+"n": "0",
+"title": "Table of Contents",
+"label": "Table of Contents",
+"chapter": "Fitexpert System: Comprehensive User Guide for Coaches",
+"summary": "The document's title and its table of contents, listing chapters 1-13 and their subsections.",
+"text": "- 1. Getting Started\n  - 1.1 Creating an Account\n  - 1.2 Logging In\n  - 1.3 Navigating the Interface\n  - 1.4 The Menu Map\n  - 1.5 How the List Screens Behave\n- 2. Dashboard\n  - 2.1 Overview\n  - 2.2 The Dashboard Widgets\n  - 2.3 Customizing Your Dashboard\n- 3. Client\n  - 3.1 Clients\n  - 3.2 Calendar\n  - 3.3 Adding a Client\n  - 3.4 The Client Profile\n  - 3.5 Client Subscriptions\n  - 3.6 Client Check-ins\n  - 3.7 Client App Requests\n  - 3.8 Client Reminders and Follow-ups\n  - 3.9 Leads\n  - 3.10 Deactivated Clients\n  - 3.11 Client Settings\n  - 3.12 Client Groups\n- 4. Finance\n  - 4.1 Invoices\n  - 4.2 Products\n  - 4.3 Subscriptions\n  - 4.4 Financial Reports\n  - 4.5 Mobile Wallets\n  - 4.6 Packages\n- 5. Forms\n  - 5.1 Check-Ins\n  - 5.2 Check-In Forms\n  - 5.3 Check-Ins Ques & Ans\n  - 5.4 Questions\n  - 5.5 Check-In Types\n  - 5.6 Labels\n- 6. Diet\n  - 6.1 All Diets\n  - 6.2 Foods\n  - 6.3 Creating a Food\n  - 6.4 Food Groups\n  - 6.5 Clients Medical Cases\n- 7. Workout\n  - 7.1 Resistance Plans\n  - 7.2 Fitness Plans\n  - 7.3 Mobility Plans\n  - 7.4 The Plan Lists and Their Filters\n  - 7.5 Injures\n  - 7.6 Exercises Library\n  - 7.7 Workout Settings\n  - 7.8 Workout Tags\n- 8. Core\n  - 8.1 Application Data\n  - 8.2 Challenges\n- 9. Habit\n  - 9.1 Habits\n  - 9.2 Habit Lists\n- 10. Administration\n  - 10.1 Team Members\n  - 10.2 Roles and Permissions\n  - 10.3 Team Productivity\n  - 10.4 Business Information\n  - 10.5 Branches\n  - 10.6 Theme and Theme Editor\n  - 10.7 Onboarding Business Information\n  - 10.8 Plans Settings\n  - 10.9 User Notifications\n  - 10.10 User Tracker Settings\n  - 10.11 Billing\n  - 10.12 Mobile Active Users\n- 11. Report\n  - 11.1 Reports\n  - 11.2 General Reports\n  - 11.3 System Reports\n- 12. App\n  - 12.1 App Settings\n- 13. About This Edition",
+"file": "00-table-of-contents.md"
+},
+{
+"n": "1.1",
+"title": "Creating an Account",
+"label": "1.1 Creating an Account",
+"chapter": "1. Getting Started",
+"summary": "How a coach signs up: the signup panel, email verification and the setup wizard's profile, business, check-in and product steps.",
+"text": "- Open the Fitexpert System site and click Create Account; the signup panel opens headed GET STARTED!, reading Get Started and Transform Your Fitness Business.\n- Enter your name, your phone number with its country prefix, your email address and a password, then click Get Started.\n- Verify your email address by clicking the link sent to your inbox.\n- Log in to your new account.\nA setup wizard then walks through three steps.\n- Profile Information: enter your personal name, confirm your email address, select your time zone, and upload a profile photo if you want one.\n- Business Information: enter your business name, choose a colour palette (Default, Light, Modern Blue or Coffee Sunrise), and upload your business logo. Add new colors opens a custom colour scheme.\n- Check-ins: create the check-in forms used for client assessments. Add New creates another form; each form carries a language, an assessment type and its questions.\n- Products: Add New creates a product with its name, type, price and description, and its subscription limitations.\n- Save Progress & Continue closes the wizard and finalises the account.",
+"file": "01-01-creating-an-account.md"
+},
+{
+"n": "1.2",
+"title": "Logging In",
+"label": "1.2 Logging In",
+"chapter": "1. Getting Started",
+"summary": "How to log in from the site, and what the Forget password link does.",
+"text": "- Go to the Fitexpert System site and click Log In; the login panel opens over the page, headed GET STARTED! and reading Access your FITXPERT account.\n- Enter your email address and password.\n- Click \"Login\" to access your dashboard.\n- If you forget your password, click \"Forget password\" and follow the instructions sent to your email.",
+"file": "01-02-logging-in.md"
+},
+{
+"n": "1.3",
+"title": "Navigating the Interface",
+"label": "1.3 Navigating the Interface",
+"chapter": "1. Getting Started",
+"summary": "The left-hand main menu, the top search bar, and where the profile and logout controls sit.",
+"text": "- The main navigation menu is located on the left side of the screen.\n- Key sections include Dashboard, Client, Finance, Forms, Diet, Workout, Core, Habit, Administration, Report and App.\n- Use the search bar at the top of the page to quickly find specific features or clients.\n- Your profile information and logout option are accessible from the top-right corner of the screen.",
+"file": "01-03-navigating-the-interface.md"
+},
+{
+"n": "1.4",
+"title": "The Menu Map",
+"label": "1.4 The Menu Map",
+"chapter": "1. Getting Started",
+"summary": "The full left-sidebar tree: eleven groups, their fly-out panels and second-level items.",
+"text": "The left sidebar holds eleven groups. Each group opens a fly-out panel, and several items open a second level. The full tree is below.\n- Dashboard - the landing screen described in section 2.\n- Client - Clients; Calendar; Leads; Client check-ins (All Check-Ins, Quick View, Client Check-Ins); Client App Requests (Workout, Diet); Client Reminders (All Reminders, Reminder Types); Settings (Client Types, Client Groups, Client General Files, Call Types).\n- Finance - Invoices; All Products; Subscriptions; Financial Reports; Mobile Wallets.\n- Forms - Check-Ins; Check-In Forms; Check-Ins Ques & Ans; Questions; Check-In Types; Labels.\n- Diet - All Diets; Clients Medical Cases (Clients Medical Case, Diseases); Foods (All Food, Food Groups).\n- Workout - Resistance; Fitness; Mobility; Injures; Exercises library (Exercises Videos, Exercises Tools, Exercises Muscles, Exercises Types, Exercises Joints, Exercises Movements); Workout Settings.\n- Core - Application Data (News Feed, Articles, Success Stories, Sliders, Feedback, Static Pages, Client Notifications, Workout Feedback); Challenges (Challenges, Client Challenges).\n- Habit - Habits; Habit Lists.\n- Administration - Team members (All Team Members, Active Team Members, Teams, Roles and Permissions); Team productivity (Overview); Settings (Theme Editor, Business Information, Onboarding Business Information, Plans Settings, Branches, User Notifications, User Tracker Settings); Billing; Mobile Active Users.\n- Report - Reports; General Reports; System Reports.\n- App - App Settings.",
+"file": "01-04-the-menu-map.md"
+},
+{
+"n": "1.5",
+"title": "How the List Screens Behave",
+"label": "1.5 How the List Screens Behave",
+"chapter": "1. Getting Started",
+"summary": "The two list-screen styles and their controls: filters, per-page selector, print, create and the row-count wording.",
+"text": "List screens come in two styles. The data tables carry a Filters button, a per-page selector offering 10, 25, 50 and 100 rows, a Print button and a Create or Add New button, and count their rows in a footer line reading \"Showing X to Y of N records\"; a table with no rows reads \"Showing no records\" over a body message such as \"There is no data here !\" or \"There is no data\". The newer screens, such as Clients > All Clients, instead carry a search box, Filters, Saved Filters and Add New, count the rows as \"X - Y of N\" beside a \"10 / page\" selector, and have no Print button.",
+"file": "01-05-how-the-list-screens-behave.md"
+},
+{
+"n": "2.1",
+"title": "Overview",
+"label": "2.1 Overview",
+"chapter": "2. Dashboard",
+"summary": "What the dashboard is and that its widget set is fixed.",
+"text": "The dashboard provides a quick overview of your business statistics and recent activities. It's the first screen you see after logging in.\nThe dashboard is a fixed set of widgets. Each widget is described below with the readings it carries.",
+"file": "02-01-overview.md"
+},
+{
+"n": "2.2",
+"title": "The Dashboard Widgets",
+"label": "2.2 The Dashboard Widgets",
+"chapter": "2. Dashboard",
+"summary": "The eight dashboard widgets, each with its location and the readings it carries.",
+"text": "2.2.1 Client Overview\n- Located at the top-left of the dashboard.\n- Displays the total number of clients in the account.\n- Breaks the clients down by status - Active, On hold, Prestart, Expired, Refunded and No subscription - each with its count and its share of the total.\n- Click View All to open the full client list.\n2.2.2 Today's Plans Status\n- Located in the center-top of the dashboard.\n- Shows the day's plan count for Diet, Resistance, Fitness and Mobility.\n- Below that, the count of plans for each category against that day's target.\n2.2.3 Today's Business Growth\n- Located on the right side of the dashboard.\n- Displays daily new clients and daily renewals with their respective percentages.\n2.2.4 Upcoming Birthdays\n- Found on the right side of the dashboard.\n- Lists the birthdays coming up for clients whose birth date is recorded.\n- With no birth dates recorded the panel reads \"There is no upcoming birthday dates\".\n- Click see all to view the full list of upcoming birthdays.\n2.2.5 Profile Setup Progress\n- Located near the top of the dashboard.\n- Shows the account's setup progress as a percentage.\n- The percentage covers the checklist items Check ins, Products, Clients, Resistance, Fitness, Mobility and Diet, and each item links to the screen that completes it.\n2.2.6 Subscription Status\n- Found near the top-right of the dashboard.\n- Displays the account's subscription status and the days remaining.\n- Click Upgrade to change the plan.\n2.2.7 Today's Clients needs\nLocated in the centre of the dashboard.\nCarries today's completion for the four plan types - DIET, RESISTANCE, FITNESS and MOBILITY - each shown as a percentage of the clients who have what they need for today.\nClick View Details to open the full client needs report.\n2.2.8 Today's Team report\nFound on the right side of the dashboard.\nPlots the team's activity for the day as a bar chart across Diet, Resistance, Fitness and Mobility, with the count on the vertical axis.\nClick View Details to open the team productivity report.",
+"file": "02-02-the-dashboard-widgets.md"
+},
+{
+"n": "2.3",
+"title": "Customizing Your Dashboard",
+"label": "2.3 Customizing Your Dashboard",
+"chapter": "2. Dashboard",
+"summary": "Why the dashboard layout cannot be rearranged, plus the support button, help widget and feedback box.",
+"text": "- Currently, the dashboard layout is fixed. However, you can prioritize which information you look at first based on your needs.\n- Regularly check all sections to stay updated on your business performance and client needs.\nThe dashboard also carries a floating WhatsApp button to the platform's support number and a help widget that plays the platform's tutorial videos.\nThe dashboard also carries a feedback box headed \"Got an idea for Fitxpert?\" that sends an idea straight to the platform's product team.",
+"file": "02-03-customizing-your-dashboard.md"
+},
+{
+"n": "3.1",
+"title": "Clients",
+"label": "3.1 Clients",
+"chapter": "3. Client",
+"summary": "The full client list: search, opening a profile, row actions and the list columns.",
+"text": "Client > Clients is the full client list, with Add New in the top-right corner.\n- Use the search bar at the top of the page to find a specific client, or scroll through the list.\n- Click the client's name to open their profile; the Actions column at the end of the row holds icon buttons for the same record.\nThe list carries the columns #, Name, Code, Group, Phone, Subscription, Remaining days, Note, Since, Created by and Actions.",
+"file": "03-01-clients.md"
+},
+{
+"n": "3.2",
+"title": "Calendar",
+"label": "3.2 Calendar",
+"chapter": "3. Client",
+"summary": "Client > Calendar and the Next Appointments list for the chosen date range.",
+"text": "Client > Calendar opens Next Appointments, the appointment list for the date range set in the two fields at the top of the screen; the range opens on the next month. Expand All and Collapse All expand or collapse the list, and Filters narrows it. With nothing booked in the range the screen reads \"No appointments found for the selected dates\"",
+"file": "03-02-calendar.md"
+},
+{
+"n": "3.3",
+"title": "Adding a Client",
+"label": "3.3 Adding a Client",
+"chapter": "3. Client",
+"summary": "The two-step Add Client dialog, its step-1 fields, and that step 2 could not be reached in this edition.",
+"text": "The add-client form opens from Add New on Clients > All Clients as a two-step dialog headed Add Client, with the step markers 1 Client information and 2 Client subscribtion. Step 1 has three sections. Basic info: Name (required), Gender, Email, Mobile (required, with a country-code selector), Second Mobile and State (a country picker). Coaching info: Client Type (required; the options are Online, Offline and Online + Offline), Group (required), Code (pre-filled with the next client number), Assigned Team Members and Habit List. Additional Data: Diet restrictions, Tags, Referred By and Notes. The footer carries Previous, Save and Next, and the close X sits at the top right. Step 2 could not be reached for this edition: with Name, Mobile, Client Type and Group filled, Next did not advance and showed no validation message, and the page holds no markup for step 2 at all, only the step header, so its fields appear only once step 1 passes. The dialog was closed with the X and no client was created. Step 2 should be captured by a coach on a live account before this section is considered complete.\nThe original guide also describes a third step, Schedule Appointment (branch, doctor or coach, date, time slot, appointment type, duration and notes), which could not be reached in this edition.",
+"file": "03-03-adding-a-client.md"
+},
+{
+"n": "3.4",
+"title": "The Client Profile",
+"label": "3.4 The Client Profile",
+"chapter": "3. Client",
+"summary": "The thirteen tabs of the client profile, its header quick actions and what each tab holds.",
+"text": "- Overview: the client header, the quick actions, and the Personal Info block\n- Personal Info: the client's personal details on their own screen\n- Files: the documents sent to the client\n- Gallery: the client's images, filtered by ALL, BODY, DIET MEAL, HABIT and OTHER\n- Observations: the coach's notes recorded on the client\n- Challenges: the challenges the client has joined\n- Check-ins: pending check-ins and check-in requests\n- Habits: the client's habit lists and habit log\n- Medical: the client's medical cases and injury history\n- Health Tracking: Inbody data, body measurements and health metrics\n- Nutrition: the client's diets, the diet builder and the meal gallery\n- Workout: resistance, fitness and mobility plans, and the weight log\n- Finance: the client's accounting and subscription holds\n- Opening a client from Clients > All Clients opens the profile on a left-hand navigation called Profile Overview, with thirteen tabs. Every screen in the profile keeps the client header and its quick actions at the top: Copy Credentials, Save To Transformation, Add Tag, Add Reminder, Check ins, Send To follow up, Client Calls, Add Call, and Add To Black List. Overview is the landing screen: the client header (code, name, subscription status, group, mobile) and the Personal Info block - Mobile, Second Mobile, Email, Gender, Diet Restrictions, Client Type, Birth Date, Notes and Age - each block with its own Edit button. Personal Info repeats that block on its own screen. Files holds the documents sent to the client, with Add File and the columns #, Program, File, Type, Created By, Created At, Status, Note and Actions. Gallery splits the client's images into ALL, BODY, DIET MEAL, HABIT and OTHER, with Upload and Load More. Observations carries Add Observation and reads \"There is no observations yet\" when empty. Challenges shows the count and, when empty, \"This client did not join any challenge\". Check-ins opens on Pending Check ins and Request Check ins, and reads \"There is no pending Check ins\" when nothing is waiting. Habits opens two sub-screens: Habit Lists, with Assign Habit List (\"There is no habit list assigned\" when empty), and Habits Log, which shows the client's adherence as a percentage colour scale - red under 34%, orange 34 to 66%, green above. Medical opens Medical Case (Add Medical Case) and Injuries (Injuries History with Add Injure); both read \"THERE IS NO AVAILABLE DATA\" until a case is recorded. Health Tracking opens three sub-screens. Inbody holds the Inbody Data panel with Add Data for Protein (Kg), Minerals (Kg), Weight (Kg), Body Fat Mass (Kg), Body Water (L), Smm (Kg), Bmi (Kg/m2), Pbf (%), Visceral Fat (Cm2), Waist Circumference (Cm) and Inbody Score (Points), followed by Composition Analysis. Measurements holds Body Measurements with Add Measurment for Weight, Height, Chest, Neck, Left Arm and Right Arm, Waist, Hip, Left Leg and Right Leg, plus a BMI Calculator (weight in kg, height in cm, and the BMI reading with its label). Health Metrics shows the Weight Log and Hydration, with the current weight, the 1W / 1M / 3M / 1Y ranges, History and Insights (average, low, change). Nutrition opens Diets, Diet Builder and Meal Gallery. Diets lists the client's plans with EXPORT, IMPORT, CREATE NEW PLAN, \"Choose meals or load from templates\" and CREATE USING FORM, and each plan card shows Active, Calories, Proteins, Fats, Carbs, Last Update, Updated By, Created At and Created By. Meal Gallery lists the plan images by Type, Image, Date and Related. Workout opens Resistance, Fitness, Mobility and Weight Log; the plan lists carry Create, the search box and the columns #, Title, Client Name, Group, Injures, Subscription, Created By, Note, Categories, Since, Active and Actions. Finance opens Accounting and Subscription Holds. Accounting has its own Sections, Appointments, Subscriptions and Payments tabs, with ADD SUBSCRIPTION and the columns Product, Period, Paid Amount, Created By, Start At, End At and Current status. Subscription Holds records the freezes on the subscription: holds are dated from the moment a freeze is lifted, and days charged is shown per hold. Everything on the profile is read-only until an Edit button is pressed, and each block saves on its own. The client list itself carries the columns #, Name, Code, Group, Phone, Subscription, Remaining days, Note, Since, Created by and Actions.\n- To edit any information, click the \"Edit\" button in the relevant section.\n- Make the necessary changes and click \"Save\" to update the client's profile.",
+"file": "03-04-the-client-profile.md"
+},
+{
+"n": "3.5",
+"title": "Client Subscriptions",
+"label": "3.5 Client Subscriptions",
+"chapter": "3. Client",
+"summary": "Reading a client's subscription under Finance > Accounting, and the steps to add a new one.",
+"text": "- In the client's profile, open \"Finance\" > \"Accounting\" and use its Subscriptions tab.\n- Here you'll see the client's current subscription details including:\n  - Subscription name\n  - Start and end dates\n  - Hold limit\n  - Status\n  - Remaining days\n- To add a new subscription:\n  - Click ADD SUBSCRIPTION on the client's Finance > Accounting tab\n  - Select the subscription package\n  - Choose the start date\n  - Set the hold limit if applicable\n  - Enter the price\n  - Select the payment method\n  - Add any notes\n  - Click \"Save\" to apply the new subscription",
+"file": "03-05-client-subscriptions.md"
+},
+{
+"n": "3.6",
+"title": "Client Check-ins",
+"label": "3.6 Client Check-ins",
+"chapter": "3. Client",
+"summary": "The three client check-in screens and the steps to record a check-in.",
+"text": "Client > Client check-ins opens three screens. All Check-Ins lists every check-in submitted by clients. Quick View is the same data in a compact reading layout for a fast scan before a call. Client Check-Ins is the per-client list, filtered by client and form.\nA check-in row carries the client name and ID, the check-in date and the type of assessment. To record a check-in yourself, use Forms > Check-Ins (section 5).\nTo create a new check-in:\n- Open the tab you need: Submitted Check-ins, Upcoming Check-ins or Unsubmitted Check-ins.\n- Select the client\n- Choose the check-in form to use\n- Fill in the assessment data\n- Add any notes or observations\n- Click \"Save\" to record the check-in",
+"file": "03-06-client-check-ins.md"
+},
+{
+"n": "3.7",
+"title": "Client App Requests",
+"label": "3.7 Client App Requests",
+"chapter": "3. Client",
+"summary": "The workout and diet change requests clients send from the app, and how to answer them.",
+"text": "Client > Client App Requests lists the requests clients send from the mobile app, split by what they ask to change. Workout lists requests to change an exercise and Diet lists requests to change a meal; each list stays empty until a client sends a request of that kind. Open a request, review what the client asked for, then accept or answer it and the client sees the change in the app.",
+"file": "03-07-client-app-requests.md"
+},
+{
+"n": "3.8",
+"title": "Client Reminders and Follow-ups",
+"label": "3.8 Client Reminders and Follow-ups",
+"chapter": "3. Client",
+"summary": "Reminders, reminder types, the fields on a reminder row, and the follow-up screen and steps.",
+"text": "Client > Client Reminders has two screens. All Reminders is the reminder list itself, with the due date, client and status of each. Reminder Types holds the kinds of reminder a coach can create. Create the type first, then add the reminder against the client and set its due date.\nA reminder row carries the client, the client code, the schedule type, the date and time, how often it repeats, the special lists it belongs to, a note, its status, who it is assigned to and who created it. The follow-up screen behind Clients > Follow Up is the one that carries the client name and ID, the group, the last contact date, the mobile number and the subscription status and type. To conduct a follow-up:\n- Click on the client's name\n- In the pop-up window, you can:\n  - Schedule a call\n  - Add notes about the follow-up\n  - View past contact logs\n- After the follow-up, update the client's status as needed (e.g., from \"Waiting\" to \"Done\").",
+"file": "03-08-client-reminders-and-follow-ups.md"
+},
+{
+"n": "3.9",
+"title": "Leads",
+"label": "3.9 Leads",
+"chapter": "3. Client",
+"summary": "The leads screens, the lead fields, adding a lead, managing leads and converting one to a client.",
+"text": "- Navigate to Client > Leads from the left sidebar; the screen opens on the All Leads tab, beside New Prospects and Win-back.\n- You'll see a list of potential clients, including:\n  - Name\n  - Contact information\n  - Lead source (e.g., Facebook, Website)\n  - Assigned team member\n  - Creation date\n- To add a new lead:\n  - Click \"Add New\" at the top of the page\n  - Enter the lead's name, gender, and contact information\n  - Select the lead type and referral source\n  - Add any relevant notes\n  - Click \"Add\" to save the new lead\n- To manage existing leads:\n  - Click on a lead's name to view details\n  - Update information as needed\n  - Schedule follow-ups\n  - Add notes on interactions\n  - When ready, click \"Convert to client\" to turn the lead into a full client profile",
+"file": "03-09-leads.md"
+},
+{
+"n": "3.10",
+"title": "Deactivated Clients",
+"label": "3.10 Deactivated Clients",
+"chapter": "3. Client",
+"summary": "Why there is no deactivated-clients screen, and how an expired client is reactivated.",
+"text": "There is no Deactivated Clients screen: a client whose subscription has ended shows the status Expired in Client > Clients, and the dashboard's client breakdown counts expired clients. The Reactivate button next to a client's name brings them back, which suits clients who took a break and want to return.",
+"file": "03-10-deactivated-clients.md"
+},
+{
+"n": "3.11",
+"title": "Client Settings",
+"label": "3.11 Client Settings",
+"chapter": "3. Client",
+"summary": "The four reference lists under Client > Settings: client types, groups, general files and call types.",
+"text": "Client > Settings holds four reference lists used when a client profile is created. Client Types defines the client type choices. Client Groups defines the groups a client can belong to and is also used to filter diets and reports. Client General Files stores documents shared with clients. Call Types defines the call categories used when logging a follow-up call.",
+"file": "03-11-client-settings.md"
+},
+{
+"n": "3.12",
+"title": "Client Groups",
+"label": "3.12 Client Groups",
+"chapter": "3. Client",
+"summary": "Managing client groups and the steps to create one.",
+"text": "Client > Settings > Client Groups manages the groups a client can belong to; the same groups filter diets and reports.\n- To create a new group:\n  - Click Create at the top of the page\n  - Enter a code for the group\n  - Enter the group name\n  - Add any relevant address information\n  - Enter any notes to appear on invoices for this group\n  - Add a contact mobile number for the group\n  - Click \"Save\" to create the new group",
+"file": "03-12-client-groups.md"
+},
+{
+"n": "4.1",
+"title": "Invoices",
+"label": "4.1 Invoices",
+"chapter": "4. Finance",
+"summary": "The All Invoices screen: summary cards, filters, create and the invoice columns.",
+"text": "Finance > Invoices opens the All Invoices screen, which lists the invoices raised in the account and carries the total unpaid amount on the two summary cards. It filters on Client Group and a search box, with Filter and Reset, and Create adds an invoice; give subscriptions free days sits beside it. The columns are #, Code, Client, Phone, Total Price, Total Unpaid, Group, Employee, Invoice Type, Payment Type, Created At and Actions. Each invoice follows the client's subscription and payment records.",
+"file": "04-01-invoices.md"
+},
+{
+"n": "4.2",
+"title": "Products",
+"label": "4.2 Products",
+"chapter": "4. Finance",
+"summary": "Finance > All Products and the five sections of the Create All Product form.",
+"text": "Finance > All Products holds the products created in the account and filters on product type, status and date range. The Create All Product form is split into five sections: Main Data, Stock Data, Subscribe Limitations, Prices and Price List. Main Data carries Type, Name, the product image, Check-ins, Chat teams, Habit List, Description, Product URL, Active and Set Free. Stock Data carries Stock Quantity and For User. Prices carries Free, Currency, Name, Price, Unit, Quantity, Discount type, Discount value, Final Price, Hold limit days and Active. Save Data saves the product, and Skip and Continue move between the sections.\n- To edit an existing product, use the edit action on its row in the Actions column and update the information as needed; the same column links to the product's subscriptions.",
+"file": "04-02-products.md"
+},
+{
+"n": "4.3",
+"title": "Subscriptions",
+"label": "4.3 Subscriptions",
+"chapter": "4. Finance",
+"summary": "The subscription list with its filter fields, import and export, and its columns.",
+"text": "Finance > Subscriptions lists every client subscription in the account. The Filters panel carries Product, Period, User, Renew Status, Client, Gender, Status, Date from, Date to, Expiration from, Expiration to and Payment Method, applied with Filter and stored with Save Filter. Import brings subscriptions in, Export downloads the list, and Print prints it. The columns are #, Client Phone, Product Name, Period Name, Cost Value, Created At, Subscription Status, Remaining Days, Payment Type and User.",
+"file": "04-03-subscriptions.md"
+},
+{
+"n": "4.4",
+"title": "Financial Reports",
+"label": "4.4 Financial Reports",
+"chapter": "4. Finance",
+"summary": "The financial analysis screen: headline figures, charts, filters and its six data blocks.",
+"text": "Finance > Financial Reports is the analysis screen behind the dashboard's financial summary. It opens on an overview of financial performance:\n- Number of new subscribers\n- Number of renewals\n- Number of refunds\n- Revenue from new subscribers\n- Revenue from renewals\n- Total refund amount\nThe same screen carries several graphs and charts: products sales breakdown, active subscribers over time, products sold over time, net revenue by day of the week and gross revenue by day of the week.\nThe Filters panel carries From, To, Product Type, Product Name and Method, applied with Filter and Reset; Print prints the view. The page is split into six blocks: Total Data, Subscription Data, Payment Expense Data, Clients Data, Countries Data and Branches Data. Total Data breaks the money down per currency into All Subscriptions, Total New Subscription, Total Renew Subscription, Total Upgrade Subscription, Income, Expense and Refund Subscriptions Transactions and Total Net; Payment Expense Data lists the payment methods from Cash and Vodafone Cash through Bank Transfer, Fawarterk, Online, PayPal, Stripe, Paymob, Fawry, Instapay, Tabby and Tamara to Mixed; Clients Data counts Total Clients; Countries Data splits them by country with Male and Female; Branches Data splits them by branch.\n- Use the filter at the top to view data for different time periods (e.g., This week, This month)",
+"file": "04-04-financial-reports.md"
+},
+{
+"n": "4.5",
+"title": "Mobile Wallets",
+"label": "4.5 Mobile Wallets",
+"chapter": "4. Finance",
+"summary": "The mobile wallet list used for mobile payments, and its columns.",
+"text": "Finance > Mobile Wallets (also listed under Core) is the wallet list used for mobile payments, holding the wallet numbers added in the account. The columns are #, Name, Phone and Actions, with Search, Print and a Create control.",
+"file": "04-05-mobile-wallets.md"
+},
+{
+"n": "4.6",
+"title": "Packages",
+"label": "4.6 Packages",
+"chapter": "4. Finance",
+"summary": "That packages are products, managed from Finance > All Products with their pricing tiers.",
+"text": "- Packages are managed as products: open Finance > All Products, where each package is a product with its pricing tiers.\nAdding or editing a package follows the same path as any other product (section 4.2): the package is the product, and its durations are its pricing tiers.",
+"file": "04-06-packages.md"
+},
+{
+"n": "5.1",
+"title": "Check-Ins",
+"label": "5.1 Check-Ins",
+"chapter": "5. Forms",
+"summary": "The check-ins list and the filters it carries.",
+"text": "Check-Ins lists the check-ins clients have submitted, filtered by form name, question type, check-in type, related program and language.",
+"file": "05-01-check-ins.md"
+},
+{
+"n": "5.2",
+"title": "Check-In Forms",
+"label": "5.2 Check-In Forms",
+"chapter": "5. Forms",
+"summary": "The check-in form list and the Create Check-in form form with its question picker.",
+"text": "Check-In Forms lists the forms created in the account, each row showing its name, language, question count and type.\nCreate Check-in form carries Name, Check-in Type and Language. Add Question opens the question picker so existing questions can be reused; questions can be reordered and each carries a required switch. Cancel discards the form.",
+"file": "05-02-check-in-forms.md"
+},
+{
+"n": "5.3",
+"title": "Check-Ins Ques & Ans",
+"label": "5.3 Check-Ins Ques & Ans",
+"chapter": "5. Forms",
+"summary": "The answer view for check-ins, with its filters and export.",
+"text": "Check-Ins Ques & Ans is the answer view, filtered by form, question and date range and exportable.",
+"file": "05-03-check-ins-ques-and-ans.md"
+},
+{
+"n": "5.4",
+"title": "Questions",
+"label": "5.4 Questions",
+"chapter": "5. Forms",
+"summary": "The shared question bank, the Create Check-in Question fields and every answer type.",
+"text": "Questions is the shared question bank the forms draw on.\nCreate Check-in Question carries Fixed Name, Title, Description, Language, Image, Video, Answer Type and Show In. The answer types are TEXT, DATE, DATE RANGE, DATETIME, IMAGE, FILE, SELECT, CHECKBOX, RADIO, NUMBER, VIDEO, RECIPE CATEGORIES, RECIPES, RECIPES CLIENT SEARCH, EXERCISE TOOLS, EXERCISE MUSCLES, INJURES and DISEASES. Each type reveals its own options - the choice list for SELECT, RADIO and CHECKBOX, the file rules for FILE and IMAGE. Save Question stores it; the media types use Select File to attach their file.\nThe original guide describes a separate Fixed Questions screen of standard questions that cannot be modified; the Forms menu has no such item, and questions carry a Fixed Name field instead.",
+"file": "05-04-questions.md"
+},
+{
+"n": "5.5",
+"title": "Check-In Types",
+"label": "5.5 Check-In Types",
+"chapter": "5. Forms",
+"summary": "The check-in type list and the steps to add a type.",
+"text": "Check-In Types lists the check-in types set up in the account, such as Personal information, measurment, Workout, Diet, Fitness, Mobility, Injures and Medical case.\nThe list shows each type with its name and creation date, an edit action and a delete action. Create opens a single Name field, stored in English, and that name is what appears in every type selector across the system.\n- To add a new check-in type:\n  - Click Create at the top of the page\n  - Enter the name in the Name field, in English\n  - Click Save Data to add the new check-in type",
+"file": "05-05-check-in-types.md"
+},
+{
+"n": "5.6",
+"title": "Labels",
+"label": "5.6 Labels",
+"chapter": "5. Forms",
+"summary": "The label list used to tag forms and questions.",
+"text": "Labels is the label list used to tag forms and questions; the list shows #, Name, Color and Actions, and an empty list reads \"There is no data\".",
+"file": "05-06-labels.md"
+},
+{
+"n": "6.1",
+"title": "All Diets",
+"label": "6.1 All Diets",
+"chapter": "6. Diet",
+"summary": "The diet plan list, its filters, the Create Diet fields and the diet builder toolbar.",
+"text": "Diet > All Diets holds the diet plans created in the account. The Filters drawer carries plan creation date from and to, a created-by selector, excluded food groups, number of meals, client group and client disease. Create Diet carries Client, Title, Arabic Name, start and end dates, the cycle, and the switches Mark as template, Active and Set as Free Plan. Meals are added with ADD NEW MEAL, each day is a tab (Saturday first), and the toolbar carries LOAD, CALCULATOR, SAVE DIET and SAVE AND PRINT.\n- In the main diet builder:\n  - Add meals to the plan (e.g., Breakfast, Lunch, Dinner, Snacks)\n  - For each meal, add food items:\n    - Select foods from your food database\n    - Specify quantities for each food item\n    - Add any preparation instructions\n  - You can organize the plan into different days if creating a multi-day meal plan\n- Add overall nutritional information:\n  - Total calories\n  - Macronutrient breakdown (proteins, fats, carbohydrates)\n- Include any dietary restrictions or notes specific to the client\n- Add general instructions or tips for following the diet plan\n- Click \"Save\" to create the diet plan",
+"file": "06-01-all-diets.md"
+},
+{
+"n": "6.2",
+"title": "Foods",
+"label": "6.2 Foods",
+"chapter": "6. Diet",
+"summary": "The food database, its columns, its three tabs and its empty state.",
+"text": "The food database is Diet > Foods > All Food. The list shows Name, Food groups, Calories, Proteins, Fats, Carbs, Last update and Actions. It shows the foods added so far, and an empty list reads \"There is no data here !\", so a diet plan built from scratch starts by adding foods. The screen has three tabs: My Data, Fitexpert and Trash. My Data holds the foods the account adds, Fitexpert is the platform's own food library, and Trash holds the deleted ones.\nThere is no separate Recipes screen: this food database is what diets are built from.",
+"file": "06-02-foods.md"
+},
+{
+"n": "6.3",
+"title": "Creating a Food",
+"label": "6.3 Creating a Food",
+"chapter": "6. Diet",
+"summary": "The six tabbed panels of Create Food: identification and macros, portions, categories, sub-ingredients, notes and micronutrients.",
+"text": "Create Food is divided into six tabbed panels. The page is headed Create New Food and carries Save Food and Cancel at the top.\n6.3.1 General & Nutrition\nBasic Identification: Name (Arabic), required, Name (English), required, and Reference Quantity (Grams), required, with the note that the macros below correspond to this quantity (usually 100 g). Macronutrients Breakdown holds Calories, with Auto-Calculate Calories deriving the value from the macros, then Protein, Carbohydrates and Fats in grams, each shown with the Caloric Distribution Ratio as Protein %, Carbs % and Fat %. Food Photograph takes a click or a drag and drop and reads PNG, JPG, WEBP up to 10MB.\n6.3.2 Portion & Serving\nThe panel explains how serving sizes work: Serve Base is the unit count (1 egg, 1 cup, 1 slice) and Serve Quantity is the equivalent gram weight of that base. The fields are Serve Unit (Arabic), Serve Unit (English), Serve Base (required, the smallest unit count) and Serve Gram Weight (required, in grams). A Live Portion Yield Calculator shows the portion once both required fields are filled.\n6.3.3 Categories & Dietary\nFood Group / Category picks the food's group, with only the super and the tenant's own food groups offered. Base Macro is required. Appropriate Meal Timing offers Breakfast, Lunch, Dinner, Snacks, Pre Workout, Post Workout, Ramadan Pre-Breakfast, Ramadan Breakfast and Ramadan Sohour. Medical & Dietary Restrictions records the diseases and allergens the food is flagged for.\n6.3.4 Ingredients\nRecipe Sub-Ingredients lets a food be built from other foods: Search Food Database to Add Ingredient takes a food name in English or Arabic, and the tab title carries a live count, for example Ingredients (0). With nothing added the panel reads \"No sub-ingredients added\".\n6.3.5 Method & Notes\nThree free-text areas: Preparation Instructions (Arabic), Preparation Instructions (English) and Dietitian & Culinary Notes.\n6.3.6 Micronutrients\nA list of vitamins and minerals, each with its own numeric field, entered per the reference quantity: Water, Ash, Fiber, Sodium, Potassium, Calcium, Phosphorous, Magnesium, Iron, Zinc, Copper, Vitamin A, C, B1, B2, Niacin, B5, B6, Folic Acid, Choline, Betaine, B12, E, D, K, Manganese, Fluoride and Selenium.",
+"file": "06-03-creating-a-food.md"
+},
+{
+"n": "6.4",
+"title": "Food Groups",
+"label": "6.4 Food Groups",
+"chapter": "6. Diet",
+"summary": "The food group list and where a food takes its group.",
+"text": "Diet > Foods > Food Groups is the list of food groups a food can be assigned to. Create adds a group with a single name field, and a food takes its groups on the Categories & Dietary tab of the food form.",
+"file": "06-04-food-groups.md"
+},
+{
+"n": "6.5",
+"title": "Clients Medical Cases",
+"label": "6.5 Clients Medical Cases",
+"chapter": "6. Diet",
+"summary": "The medical case list and the disease list a coach picks from when recording a case.",
+"text": "Diet > Clients Medical Cases lists the clients with a recorded condition so a plan can be built around it. Diseases, under the same menu, is the condition list itself and is the list a coach picks from when recording a case.",
+"file": "06-05-clients-medical-cases.md"
+},
+{
+"n": "7.1",
+"title": "Resistance Plans",
+"label": "7.1 Resistance Plans",
+"chapter": "7. Workout",
+"summary": "Creating a resistance plan: the plan fields, the builder, and its weeks, days, sections and techniques.",
+"text": "Workout > Resistance opens the resistance plan list.\n- Click Create at the top of the page.\n- Fill in the workout details:\n- Title: Name of the workout plan\n- Client name: Select the client this plan is for\n- Categories: choose the plan's categories.\n- Resistance Program: tag the plan as Home, Male, Female, Body Weight, Beginner or Advanced.\n- Active and Set Free: two switches that make the plan active and mark it as a free plan.\n- Created by and the creation date are recorded automatically and appear in the plan list, not on this form.\n- In the main workout builder:\n  - Select exercises from your exercise library\n  - For each exercise, specify:\n    - Number of sets\n    - Number of reps (or duration for timed exercises)\n    - Rest period between sets\n    - Any specific instructions or notes\n- You can organize exercises into different days or sections of the workout.\n- Add any overall notes or instructions for the entire workout plan.\n- Click \"Save\" to create the workout.\nThe builder behind Create carries Title, Categories, Resistance Program, Client, and the Active and Set Free switches, then the WORKOUT CONTAINER: Weeks, and inside each week the days, each day carrying its Name, Arabic Name, English Name and Type. A day's exercises sit in numbered sections - Section 2, Section 3 and so on - and each section carries Reps Type (All, Reps Range, RPE, Time or Cardio), Sets, Reps, Rest (min), Technique (Tri-Set, Super Sets, REST PAUSE, PAUSE, MYO REPS, GIANT SET, Eccentric Accentuated, DROP SET or Constant Tension) and Notes, with DROP EXERCISES HERE as the drop zone that takes exercises from the library. The toolbar carries Save Data, Save as Draft, Load, Save and Print, and Go Back.",
+"file": "07-01-resistance-plans.md"
+},
+{
+"n": "7.2",
+"title": "Fitness Plans",
+"label": "7.2 Fitness Plans",
+"chapter": "7. Workout",
+"summary": "Creating a fitness plan: the plan fields, the fitness container and the bulk day actions.",
+"text": "Workout > Fitness opens the fitness plan list.\n- Click Create at the top of the page.\n- Fill in the workout details:\n- Title: Name of the fitness plan\n- Client name: Select the client this plan is for\n- Categories: choose the plan's categories.\n- Active and Set Free: two switches that make the plan active and mark it as a free plan.\n- Fitness container: Weeks and Days, with a Week Name and the plan's Name, Arabic Name, English Name and Type.\n- Bulk actions: update all days at once with Sets, Reps, Max Reps, RPE and Rest.\n- In the main workout builder:\n  - Add exercises or activities\n  - For each item, specify:\n    - Duration\n    - Intensity level\n    - Any equipment needed\n    - Specific instructions or form cues\n- You can organize the plan into different days or sections.\n- Add any overall notes or instructions for the entire fitness plan.\n- Click \"Save\" to create the fitness plan.",
+"file": "07-02-fitness-plans.md"
+},
+{
+"n": "7.3",
+"title": "Mobility Plans",
+"label": "7.3 Mobility Plans",
+"chapter": "7. Workout",
+"summary": "The mobility plan list and that it is built like the resistance and fitness lists.",
+"text": "Workout > Mobility is the plan list for mobility plans, built the same way as the resistance and fitness lists, with its own program options in the Filters drawer.",
+"file": "07-03-mobility-plans.md"
+},
+{
+"n": "7.4",
+"title": "The Plan Lists and Their Filters",
+"label": "7.4 The Plan Lists and Their Filters",
+"chapter": "7. Workout",
+"summary": "The shared furniture of the three workout lists and the fields in the resistance Filters drawer.",
+"text": "Workout > Resistance, Fitness and Mobility are three separate lists with the same furniture: one list each for resistance, fitness and mobility plans, holding the plans created in the account. Each opens a Filters drawer. In the resistance list the drawer carries Categories, Resistance Program, Exercise Tools, Number Of Days, Date From, Date To, Coach, Client Group and Injures, and Save Filter stores the drawer as a named filter. The fitness and mobility lists open the same drawer with their own program options.",
+"file": "07-04-the-plan-lists-and-their-filters.md"
+},
+{
+"n": "7.5",
+"title": "Injures",
+"label": "7.5 Injures",
+"chapter": "7. Workout",
+"summary": "The Client Injures screen: its filters, buttons, columns, and adding or updating an injury.",
+"text": "- The screen behind that menu item is Client Injures at /client/client-injures, one row per recorded injury. Its Filters panel carries Reassessment Status (pending, done), Client Groups, Subscription Status, Injures, Renew Status (New, Renew), From and To dates, Coaches, Client Diseases and Reassessment Date, applied with Filter, stored with Save Filter, and followed by Reset and Export. The buttons are Add Injure, Filter, Reset, Export and Print with the 10/25/50/100 selector. The columns are #, Client, Agent, Client Group, Team Note, Doctor Note, Subscription, Injure, Reassessment Date, Diseases, Create at and Actions.\n- You'll see a list of recorded client injuries, including:\n  - Client name\n  - Injury type\n  - Status (e.g., Active, Healed)\n  - Reassessment date\n- To add a new injury:\n  - Click Add Injure at the top of the page\n  - Select the client\n  - Choose the injury type from the list or add a new type\n  - Set the reassessment date, and record under Prevented movements any movement the doctor has ruled out\n  - Add doctor's notes and any team notes\n  - Click \"Add\" to save the injury record\n- To update an existing injury:\n  - Click on the injury record\n  - Update the status, reassessment date, or add new notes\n  - Click \"Save\" to update the record\n- Use this information when creating or modifying workout plans to ensure safe and appropriate exercises for each client.",
+"file": "07-05-injures.md"
+},
+{
+"n": "7.6",
+"title": "Exercises Library",
+"label": "7.6 Exercises Library",
+"chapter": "7. Workout",
+"summary": "The six exercise library sub-screens and the exercise catalogue's Create form.",
+"text": "Workout > Exercises library opens six sub-screens - Exercises Videos, Exercises Tools, Exercises Muscles, Exercises Types, Exercises Joints and Exercises Movements. Each is a list with the standard search, filter, print and Create controls.\n7.6.1 Exercises Videos\nThe exercise catalogue itself lists the exercises added to the account. The list carries Import and Export and filters on tool and muscle, and the search box matches the exercise name. The Create form carries Name Ar (required), Name En (required), How To Do It Ar, How To Do It En, Male Video URL, Female Video URL, Muscles, Tools, Types, Joints and Movements (each a multi-select) and the thumbnail upload. Fill the two names, add the instructions in both languages, paste the male and female video links, tick the muscles, tools, types, joints and movements, upload a thumbnail, then Save Data.\n7.6.2 Exercises Tools\nThe equipment list holds the tools added to the account. Create takes a single name field; the tools you create here become the choices in the exercise form and in the workout builder.\n7.6.3 Exercises Muscles\nThe muscle-group list holds the muscle groups added to the account. Create takes a single name field.\n7.6.4 Exercises Types\nClassifies an exercise by training type; the types are the ones created in the account. Create takes a single name field.\n7.6.5 Exercises Joints\nRecords the joint an exercise loads, so plans can be filtered and injuries respected. The list is empty until joints are created.\n7.6.6 Exercises Movements\nRecords the movement pattern of an exercise. The list is empty until movements are created.",
+"file": "07-06-exercises-library.md"
+},
+{
+"n": "7.7",
+"title": "Workout Settings",
+"label": "7.7 Workout Settings",
+"chapter": "7. Workout",
+"summary": "The two builder defaults, Default Reps Type and Default Fitness Reps Type.",
+"text": "Workout > Workout Settings holds two builder defaults: Default Reps Type (All, Reps Range, RPE, Time or Cardio) and Default Fitness Reps Type (All, Reps Range, Time or Zone). A single Save button stores them, and every new plan is pre-filled with these values.\nThere is no separate plan-duration setting: the number of days is set on each plan itself.",
+"file": "07-07-workout-settings.md"
+},
+{
+"n": "7.8",
+"title": "Workout Tags",
+"label": "7.8 Workout Tags",
+"chapter": "7. Workout",
+"summary": "That tags are set on the plan itself rather than in a separate screen.",
+"text": "- There is no Tags screen: tags are added on the plan itself, in the Tags field of the plan header.",
+"file": "07-08-workout-tags.md"
+},
+{
+"n": "8.1",
+"title": "Application Data",
+"label": "8.1 Application Data",
+"chapter": "8. Core",
+"summary": "The eight app-content screens, the columns each list shows, and the Create forms for stories, sliders, articles and notifications.",
+"text": "Core > Application Data is the content used by the client app: News Feed, Articles, Success Stories, Sliders, Feedback, Static Pages, Client Notifications and Workout Feedback.\n8.1.1 Success Stories\n- The screen is Core > Application Data > Success Stories, listing the stories published for the app; the list shows #, ID, Client Name, Subtitle and Actions. Create Success Story carries Image, Client Name Ar and En, Subtitle Ar and En, and Content Ar and En, saved with Save Data. Each row's action opens Edit Success Story with the same fields.\n8.1.2 Sliders\n- Slides are managed at Core > Application Data > Sliders; the list shows #, ID, Name, Image and Actions. Create Slider carries Media, Type, Title Ar and En, Button Text Ar and En, Name Ar and En, and Description Ar and En, saved with Save Data. Each row's action opens Edit Slider, which adds an Active switch to the same fields.\n8.1.3 News Feed, Articles and the Remaining Content Screens\n- Articles are published from Core > Application Data > Articles; the list shows #, ID, Title, Image and Actions. The short feed is Core > Application Data > News Feed, showing #, ID, Title, Content, Views, Comments, Likes, Created by, Challenges, Status, Created At and Actions, with a Challenge filter. The remaining app-content screens sit beside them: Static Pages, showing #, Title and Actions; Client Notifications, showing #, Title, Body and Client; Feedback, showing #, ID, Client, Stars, Feedback, Created At and Actions; and Workout Feedback, showing #, Client, Feedback, Intensity, Created at and Actions. Every one of these lists carries Print and the 10/25/50/100 per-page selector. Feedback and Workout Feedback are read-only lists of what clients submitted: neither has a Create control or an edit action, only Print and the per-page selector. Create Article carries Image, Title Ar and En, and Content Ar and En, saved with Save Data. Create Client Notification carries Client, Subscription status, Title Ar and En, and Body Ar and En, also saved with Save Data. Static Pages holds pages such as About us, Privacy Policy and Terms and conditions, with no Create control at all: each row's action opens an Edit Page screen carrying Title Ar, Title En, Body Ar and Body En, saved with Save Data. Each row's action opens the same form for editing (Edit Article, Edit News Feed).",
+"file": "08-01-application-data.md"
+},
+{
+"n": "8.2",
+"title": "Challenges",
+"label": "8.2 Challenges",
+"chapter": "8. Core",
+"summary": "The challenge list, the four-step Create Challenge form, and the habit category, type and unit lists.",
+"text": "Core > Challenges holds the challenge list, showing #, Image, Title, Description, Clients, Status, Leaderboard and Actions; Create Challenge is a four-step form (Basic info, Instructions, Levels, Challenge Habits) with Add Level and Add Habit beside Save. The second Challenges item, Client Challenges, opens the Joined clients screen, showing #, Name and Challenges. The Category and Custom Icon lists hold Water Drop, Meal Plate, Fruit, Supplements, Running Shoe, Dumbbell, Yoga Mat, Stopwatch and Progress Photos; Type is Check, Value, Yes or No; Unit is Steps, Ml, Hours, %, Times, Minutes, Meals, Exercises or Kg. No field is marked required.",
+"file": "08-02-challenges.md"
+},
+{
+"n": "9.1",
+"title": "Habits",
+"label": "9.1 Habits",
+"chapter": "9. Habit",
+"summary": "The habit list, the Create Habit fields and the list columns.",
+"text": "Habit > Habits lists the habits a coach can assign; Create carries Name Ar, Name En, Category, Custom Icon, Type and Unit, saved with Save Data and Go Back, and the list shows #, Category, Name, Type, Unit and Actions.",
+"file": "09-01-habits.md"
+},
+{
+"n": "9.2",
+"title": "Habit Lists",
+"label": "9.2 Habit Lists",
+"chapter": "9. Habit",
+"summary": "Grouping habits into lists with the Create Habit List form and its habit picker.",
+"text": "Habit Lists groups habits into lists, showing #, Tile, Habits, Default and Actions; its Create control opens a Create Habit List form in place, carrying Name Ar, Name En, an Is Default switch, and a Search habits box with Add Habit to attach habits to the list (the picker lists the habits created in the account), saved with Save.",
+"file": "09-02-habit-lists.md"
+},
+{
+"n": "10.1",
+"title": "Team Members",
+"label": "10.1 Team Members",
+"chapter": "10. Administration",
+"summary": "The four team screens, the Create Team Member fields and the steps to add a member.",
+"text": "Administration > Team members opens four screens: All Team Members, Active Team Members, Teams and Roles and Permissions. The Create Team Member form carries the avatar upload, Name (required), Phone, Email (required), Password (required), Password Confirmation, Employee Number, Roles and an Active switch, with Work Hours below them; Save Data saves the member and Go Back leaves the form. The only Add new on the form sits under Work Hours and adds a working-hours row.\nTo add a new team member:\n- Click Create at the top of the page\n- Upload an avatar (optional)\n- Enter the member's name\n- Select their role from the dropdown (or create a new role)\n- Set their working hours\n- Enter their email address\n- Create a password for their account\n- Click Save Data to create the new team member account\n- The new team member will receive an email with their login information.",
+"file": "10-01-team-members.md"
+},
+{
+"n": "10.2",
+"title": "Roles and Permissions",
+"label": "10.2 Roles and Permissions",
+"chapter": "10. Administration",
+"summary": "The role list, the permission tree's groups, and where roles are assigned.",
+"text": "Administration > Roles lists the roles defined in the account, each with its permission count and the number of users assigned; roles such as doctor, Customer Service, Sales, Dietation, Trainer and Customer Care are edited from this list.\nCreate Roles and Permission carries the role name and a permission tree of grouped checkboxes. Each group carries its own Create, Read, Update and Delete checkboxes, so a whole area can be granted with one click, and Select all grants everything. The groups are Workout, Exercise, Administration, Diet, Core, Assessment, Client, Client Bulk Actions, Accounting, Report, Checkin with Unsubmitted Checkin, Submitted Checkin and Upcoming Checkin, Calories Calculator, Habit, Habit List, Client Habit List and Habit Follow Up. Save Data saves the role.\nAssign roles to team members in their individual profiles to control their access to different parts of the system.",
+"file": "10-02-roles-and-permissions.md"
+},
+{
+"n": "10.3",
+"title": "Team Productivity",
+"label": "10.3 Team Productivity",
+"chapter": "10. Administration",
+"summary": "The employee overview report and its general statistics.",
+"text": "Team productivity > Overview opens the employee overview report: a date range, Expand All and Collapse All, Filters, and General Statistics with Total Clients, Total Leads and Total Subscriptions, then the per-employee breakdown.",
+"file": "10-03-team-productivity.md"
+},
+{
+"n": "10.4",
+"title": "Business Information",
+"label": "10.4 Business Information",
+"chapter": "10. Administration",
+"summary": "The Business Information settings: logo, business name and five switches.",
+"text": "Administration > Settings opens on Business Information, which carries the logo upload, the business name, and five switches: Disable Portal For Expired Users, Client Can Activate Diet Plan, Client Can Activate Workout Plan, Client Can Activate Fitness Plan and Client Can Activate Mobility Plan. A single Save button stores the screen.",
+"file": "10-04-business-information.md"
+},
+{
+"n": "10.5",
+"title": "Branches",
+"label": "10.5 Branches",
+"chapter": "10. Administration",
+"summary": "The branch list and the fields a branch carries.",
+"text": "- Branches is a list under Administration > Branches, holding one row per branch, with the columns Name (Arabic), Name (English), Code and Actions; Create adds a branch with those same fields.",
+"file": "10-05-branches.md"
+},
+{
+"n": "10.6",
+"title": "Theme and Theme Editor",
+"label": "10.6 Theme and Theme Editor",
+"chapter": "10. Administration",
+"summary": "The document template list and the editor's four tabs, including cover, closing page and typography settings.",
+"text": "- Administration > Theme Editor lists the document templates: WORKOUT, WORKOUT TEMPLATE 2, DIET PLAN, DIET PLAN TEMPLATE 2, FITNESS and MOBILITY, each shown with its base, \"Fitexpert Template\". Selecting a template opens its editor beside a live preview of the document.\n- The editor has four tabs. Theme Styling is the template itself. First Screen Setting carries the page information and the cover controls: Status, Show Line, Page Title, Business Name, Show Business Name, Add Business Logo, Business Logo, Background Image, Hide Client Name, Hide Client Code, Primary Color and Secondary Color. Last Screen Setting carries Page Information, Add Business Logo, Background Image and Primary Color for the closing page. Typography Setting carries the Type Scale, Heading Font Family (DINNextLTArabic-Medium, changed with Change), Heading Font Weight, Content Text Color, and the watermark controls: Watermark, Watermark Overlay, Watermark Background Image and Watermark Image. Each tab saves with its own Save button.",
+"file": "10-06-theme-and-theme-editor.md"
+},
+{
+"n": "10.7",
+"title": "Onboarding Business Information",
+"label": "10.7 Onboarding Business Information",
+"chapter": "10. Administration",
+"summary": "The onboarding questions repeated under Settings, and how to close the form.",
+"text": "Administration > Settings > Onboarding Business Information repeats the setup questions asked when the account was created: a phone number with its country selector, How many clients do you currently work with?, What best describes your work?, and How do you deliver your services to clients?, each marked required. Continue to Dashboard closes the form and returns to the dashboard.",
+"file": "10-07-onboarding-business-information.md"
+},
+{
+"n": "10.8",
+"title": "Plans Settings",
+"label": "10.8 Plans Settings",
+"chapter": "10. Administration",
+"summary": "The six plan notes (diet, workout and fitness, in Arabic and English).",
+"text": "Administration > Settings > Plans Settings carries the notes printed on the plans: Diet Note Arabic, Diet Note English, Workout Note Arabic, Workout Note English, Fitness Note Arabic and Fitness Note English. Save stores them.",
+"file": "10-08-plans-settings.md"
+},
+{
+"n": "10.9",
+"title": "User Notifications",
+"label": "10.9 User Notifications",
+"chapter": "10. Administration",
+"summary": "The team notification list, its controls and columns.",
+"text": "Administration > Settings > User Notifications lists the notifications sent to the team, with Create, the search box, Print and the 10/25/50/100 selector, and the columns #, Title, Image and Actions.",
+"file": "10-09-user-notifications.md"
+},
+{
+"n": "10.10",
+"title": "User Tracker Settings",
+"label": "10.10 User Tracker Settings",
+"chapter": "10. Administration",
+"summary": "The client app's default daily water target.",
+"text": "Administration > Settings > User Tracker Settings carries the client app's Default Daily Water Target (L), stored with Save.",
+"file": "10-10-user-tracker-settings.md"
+},
+{
+"n": "10.11",
+"title": "Billing",
+"label": "10.11 Billing",
+"chapter": "10. Administration",
+"summary": "The account's own FitXpert subscription screen: plan card, payment methods and payment history.",
+"text": "Administration > Billing holds the account's own FitXpert subscription, under the subtitle Setting / Packages. The screen has three parts.\n- Your current subscription: the plan card carries the plan name, its price and period, the team member and client limits the plan allows, a progress bar for Active Team Members and one for Active Clients, the Upgrade Plan and Cancel Subscription buttons, and Ends at with the date the current period finishes. Compare all pricing plan sits above the card.\n- Payment methods: the cards on file, with Add Payment Method to attach another; with none saved the panel reads No Data.\n- Payment history: the invoices already paid, with the columns Invoice, Payment date, Package, Amount, Status and Payment method.\nThe screen also embeds the platform's help video on activating and renewing a subscription.",
+"file": "10-11-billing.md"
+},
+{
+"n": "10.12",
+"title": "Mobile Active Users",
+"label": "10.12 Mobile Active Users",
+"chapter": "10. Administration",
+"summary": "The Customers Report chart and its two datasets.",
+"text": "Administration > Mobile Active Users opens the Customers Report screen: a single chart whose legend offers Bar Dataset and Line Dataset. The chart draws no bars or line when there is no mobile activity to plot, and its axis scale follows whatever data is plotted.",
+"file": "10-12-mobile-active-users.md"
+},
+{
+"n": "11.1",
+"title": "Reports",
+"label": "11.1 Reports",
+"chapter": "11. Report",
+"summary": "The three report screens and the two dedicated client-level report screens.",
+"text": "The Report group holds three screens: Reports, General Reports and System Reports, each with a date range, Expand All and Collapse All, and Filters. Client-level reporting also appears in two dedicated screens: View Details on the dashboard opens the client assessment programs report, and the Active Team Members panel opens the employee overview report.\nThe reports cover overall client statistics, clients by disease, clients by injury, clients by type (online or offline), monthly trends for client expiration and renewals, and clients by group; weekly diet and workout plan receipts, special-case diets and workouts, elite diet and workout plan statistics, mobility plan receipts, the number of injuries over time, and the number of users added to fitness programs.",
+"file": "11-01-reports.md"
+},
+{
+"n": "11.2",
+"title": "General Reports",
+"label": "11.2 General Reports",
+"chapter": "11. Report",
+"summary": "The single Medical Cases item under General Reports and the screen it opens.",
+"text": "General Reports is a menu entry with one item underneath it, Medical Cases. It opens the General Report: Medical Cases screen at /report/general/medical-case: a date range (the current month by default), Filters, Expand All and Collapse All, and a Client Diseases Chart.",
+"file": "11-02-general-reports.md"
+},
+{
+"n": "11.3",
+"title": "System Reports",
+"label": "11.3 System Reports",
+"chapter": "11. Report",
+"summary": "The System Report screen, its default date range and its sections.",
+"text": "Report > System Reports opens the System Report screen: a date range covering the last month by default, Expand All and Collapse All, Filters, and sections such as Clients (total, today and period) and Leads.",
+"file": "11-03-system-reports.md"
+},
+{
+"n": "12.1",
+"title": "App Settings",
+"label": "12.1 App Settings",
+"chapter": "12. App",
+"summary": "The App Settings presentation page and why it cannot be edited there.",
+"text": "App Settings is a presentation page describing the branded client app, with a Start Your Journey button. It is not a form, so the logo, business name and notes it describes cannot be edited there.",
+"file": "12-01-app-settings.md"
+},
+{
+"n": "13",
+"title": "13. About This Edition",
+"label": "13. About This Edition",
+"chapter": "Fitexpert System: Comprehensive User Guide for Coaches",
+"summary": "What this edition covers, and its rule of describing screens rather than quoting one account's figures.",
+"text": "This edition documents every screen in the guide's scope, with the field lists read from the live screens. Where an earlier draft describes a screen that is not part of the platform, the text now says so instead of describing a screen a coach cannot reach.\nScreens are described as the platform presents them; where a count or a list depends on the account, the guide says what the screen shows rather than a figure from one account.",
+"file": "13-about-this-edition.md"
+}
+];
+</script>
+<script>/* FitXpert guide bot - retrieval core (no DOM). Works in browser and node. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.FXCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+
+  var EN_STOP = new Set(('a,an,the,is,are,am,was,were,do,does,did,how,what,where,when,which,who,why,can,could,should,would,will,i,you,we,they,it,its,to,of,in,on,for,with,my,me,and,or,if,from,at,be,been,being,this,that,these,those,get,got,need,want,please,there,here,about,into,by,as,not,no,yes,so,then,than,also,use,using,send,sending,create,creating,add,adding,make,making,do,step,steps,way,help,say,says,go,goes,open,opens').split(','));
+  var AR_STOP = new Set(('في,من,على,عن,الى,إلى,كيف,كيفيه,كيفية,شو,ايش,وش,هل,ما,ماذا,ليش,لماذا,وين,اين,متى,امتى,كم,انا,انت,هو,هي,احنا,بدي,اريد,أريد,ابغى,هذا,هذه,ذلك,التي,الذي,مع,او,أو,و,يا,لو,اذا,إذ,عندي,عند,بس,كدا,كده,يعني,بعد,قبل,عشان,لازم,ممكن,فيه,فيها,عليه,عليها,اني,ان,أن,انه,إنه,كمان,كل,اي,أي,شي,اشي,بشكل,بس,بده,بدها,هلق,هلا,تمام,طيب,بقدر,اقدر,أقدر,بقدر,هيك').split(','));
+
+  /* Arabic / transliterated term -> canonical English word used in the guide. */
+  var ALIAS = {
+    'كلاينت': 'client', 'كلاينتس': 'client', 'عميل': 'client', 'عملاء': 'client', 'العملاء': 'client',
+    'باكدج': 'package', 'باكدجز': 'package', 'باقة': 'package', 'باقات': 'package', 'باكج': 'package',
+    'فاتورة': 'invoice', 'فواتير': 'invoice', 'انفويس': 'invoice', 'انفوي': 'invoice',
+    'دايت': 'diet', 'دايتس': 'diet', 'نظام': 'diet', 'غذائي': 'diet', 'وجبة': 'meal', 'وجبات': 'meal', 'ميل': 'meal',
+    'تمرين': 'exercise', 'تمارين': 'exercise', 'اكسرسايز': 'exercise', 'اكسرسايزس': 'exercise',
+    'ووركاوت': 'workout', 'وركاوت': 'workout', 'شغل': 'workout',
+    'داشبورد': 'dashboard', 'داشبوردات': 'dashboard', 'الرئيسية': 'dashboard',
+    'تشيك': 'check', 'تشيكات': 'check', 'متابعة': 'check', 'متابعات': 'check',
+    'فورم': 'form', 'فورمز': 'form', 'استبيان': 'form', 'استبيانات': 'form',
+    'ليد': 'lead', 'ليدز': 'lead', 'ليدس': 'lead',
+    'تيم': 'team', 'فريق': 'team', 'موظف': 'team', 'موظفين': 'team', 'مدرب': 'team', 'مدربين': 'team',
+    'برانش': 'branch', 'فرع': 'branch', 'فروع': 'branch',
+    'ثيم': 'theme', 'قالب': 'theme', 'قوالب': 'theme', 'تصميم': 'theme',
+    'اشتراك': 'subscription', 'اشتراكات': 'subscription', 'سابسكربشن': 'subscription', 'سابسكريبشن': 'subscription',
+    'موعد': 'appointment', 'مواعيد': 'appointment', 'ابويمنت': 'appointment', 'جلسة': 'appointment', 'جلسات': 'appointment',
+    'تذكير': 'reminder', 'تذكيرات': 'reminder', 'ريميندر': 'reminder',
+    'تقرير': 'report', 'تقارير': 'report', 'ريبورت': 'report', 'ريبورتس': 'report',
+    'صلاحية': 'permission', 'صلاحيات': 'permission', 'بيرمشن': 'permission', 'ادوار': 'role', 'دور': 'role',
+    'عادة': 'habit', 'عادات': 'habit', 'هابيت': 'habit', 'هابيتس': 'habit',
+    'تحدي': 'challenge', 'تحديات': 'challenge', 'تشالنج': 'challenge', 'تشالنجز': 'challenge',
+    'محفظة': 'wallet', 'محافظ': 'wallet', 'واليت': 'wallet',
+    'منتج': 'product', 'منتجات': 'product', 'برودكت': 'product', 'برودكتس': 'product',
+    'سعرة': 'calorie', 'سعرات': 'calorie', 'كالوري': 'calorie', 'كالوريز': 'calorie', 'ماكروز': 'macro',
+    'اصابة': 'injury', 'اصابات': 'injury', 'انجري': 'injury', 'انجريز': 'injury',
+    'مقاومة': 'resistance', 'حديد': 'resistance', 'كارديو': 'fitness', 'لياقة': 'fitness',
+    'موبيليتي': 'mobility', 'اطالة': 'mobility', 'مرونة': 'mobility',
+    'اشعار': 'notification', 'اشعارات': 'notification', 'نوتيفيكيشن': 'notification',
+    'ستوري': 'stories', 'ستوريز': 'stories', 'مقال': 'article', 'مقالات': 'article', 'سلايدر': 'slider',
+    'مياه': 'water', 'ماء': 'water', 'بروفايل': 'profile', 'ملف': 'profile',
+    'مجموعة': 'group', 'مجموعات': 'group', 'جروب': 'group', 'جروبات': 'group',
+    'تاق': 'tag', 'تاج': 'tag', 'ليبل': 'label', 'ليبلز': 'label', 'تصنيف': 'label',
+    'تسجيل': 'login', 'دخول': 'login', 'لوجين': 'login', 'باسورد': 'password',
+    'احصائيات': 'widget', 'ويدجت': 'widget', 'ويدجتس': 'widget',
+    'بحث': 'search', 'فلتر': 'filter', 'فلاتر': 'filter', 'طباعة': 'print',
+    'دعم': 'support', 'مساعدة': 'help'
+  };
+
+  /* Per-section Arabic + transliterated keywords, so Arabic questions reach English chunks. */
+  var AR_TERMS = {
+    '0': ['فهرس', 'محتويات', 'شو في بالدليل', 'اقسام الدليل'],
+    '1.1': ['انشاء حساب', 'تسجيل حساب', 'حساب جديد', 'ساين اب', 'signup', 'تفعيل الايميل', 'كود التفعيل', 'ويزارد', 'خطوات التسجيل'],
+    '1.2': ['تسجيل دخول', 'لوجين', 'login', 'نسيت كلمة المرور', 'نسيت الباسورد', 'forget password', 'دخول الحساب'],
+    '1.3': ['القائمة', 'الواجهة', 'menu', 'شريط البحث', 'تسجيل خروج', 'logout', 'البروفايل', 'التنقل'],
+    '1.4': ['خريطة القائمة', 'اقسام القائمة', 'السايدبار', 'sidebar', 'كل الاقسام'],
+    '1.5': ['قوائم', 'فلاتر', 'فلاتر القوائم', 'طباعة', 'per page', 'عدد الصفوف', 'ازرار القائمة'],
+    '2.1': ['الداشبورد', 'الرئيسية', 'dashboard', 'الصفحة الرئيسية'],
+    '2.2': ['ويدجت', 'ويدجتس', 'احصائيات الداشبورد', 'ارقام الداشبورد', 'widgets', 'dashboard widget'],
+    '2.3': ['تخصيص الداشبورد', 'ترتيب الداشبورد', 'customize dashboard', 'زر الدعم', 'feedback', 'الاقتراحات'],
+    '3.1': ['قائمة العملاء', 'العملاء', 'كلاينتس', 'clients', 'بحث عن عميل', 'فتح ملف عميل'],
+    '3.2': ['التقويم', 'المواعيد', 'موعد', 'appointments', 'calendar', 'مواعيد اليوم', 'Next Appointments'],
+    '3.3': ['اضافة عميل', 'اضيف عميل', 'عميل جديد', 'كلاينت جديد', 'add client', 'تسجيل عميل', 'بيانات العميل', 'new client', 'client information'],
+    '3.4': ['ملف العميل', 'بروفايل العميل', 'client profile', 'تابات العميل', 'صفحة العميل'],
+    '3.5': ['اشتراك العميل', 'اشتراك جديد', 'client subscription', 'سابسكربشن العميل', 'اضافة اشتراك'],
+    '3.6': ['تشيك ان العميل', 'متابعة العميل', 'check-in', 'checkins', 'تسجيل تشيك ان', 'متابعات العملاء'],
+    '3.7': ['طلبات التطبيق', 'طلب تغيير خطة', 'app requests', 'طلب من العميل', 'طلبات العملاء'],
+    '3.8': ['تذكير', 'تذكيرات', 'متابعة', 'reminders', 'follow up', 'ريميندر', 'انواع التذكير'],
+    '3.9': ['ليدز', 'ليد', 'عملاء محتملين', 'leads', 'تحويل ليد', 'اضافة ليد'],
+    '3.10': ['عميل موقوف', 'عميل منتهي', 'deactivated', 'reactivate', 'اعادة تفعيل عميل', 'عملاء غير نشطين', 'reactivate client'],
+    '3.11': ['اعدادات العملاء', 'انواع العملاء', 'client settings', 'ملفات العملاء', 'انواع المكالمات'],
+    '3.12': ['مجموعات العملاء', 'جروب عملاء', 'client groups', 'انشاء مجموعة'],
+    '4.1': ['فاتورة', 'فواتير', 'ارسال فاتورة', 'invoice', 'invoices', 'انشاء فاتورة', 'المبالغ غير المدفوعة', 'unpaid', 'send invoice', 'create invoice'],
+    '4.2': ['منتجات', 'منتج', 'برودكت', 'products', 'اضافة منتج', 'انشاء منتج'],
+    '4.3': ['اشتراكات', 'قائمة الاشتراكات', 'subscriptions', 'استيراد', 'تصدير', 'import', 'export'],
+    '4.4': ['تقارير مالية', 'financial reports', 'الارباح', 'الايرادات', 'تحليل مالي', 'الدخل'],
+    '4.5': ['محافظ', 'محفظة موبايل', 'mobile wallets', 'فودافون كاش', 'دفع موبايل', 'محافظ الموبايل'],
+    '4.6': ['باقة', 'باقات', 'باكدج', 'packages', 'انشاء باقة', 'باقات التدريب', 'اسعار الباقات', 'create package'],
+    '5.1': ['قائمة التشيك ان', 'check-ins', 'شيك ان', 'قائمة المتابعات'],
+    '5.2': ['فورم التشيك ان', 'check-in forms', 'انشاء فورم', 'استبيان متابعة', 'نموذج متابعة', 'check-in form', 'checkin form'],
+    '5.3': ['اجوبة التشيك ان', 'اجوبة المتابعات', 'check-in answers', 'تصدير الاجوبة'],
+    '5.4': ['اسئلة', 'بنك الاسئلة', 'questions', 'انواع الاجوبة', 'انشاء سؤال', 'سؤال جديد'],
+    '5.5': ['انواع التشيك ان', 'check-in types', 'نوع متابعة'],
+    '5.6': ['ليبل', 'ليبلز', 'labels', 'تصنيف الاسئلة', 'تاجات الفورم'],
+    '6.1': ['دايت', 'خطة غذائية', 'نظام غذائي', 'diet', 'انشاء دايت', 'بناء دايت', 'وجبات', 'meals', 'برنامج غذائي', 'diet plan', 'build diet'],
+    '6.2': ['الاطعمة', 'قاعدة الاطعمة', 'foods', 'food database', 'سعرات الطعام', 'جدول الاكل'],
+    '6.3': ['اضافة طعام', 'create food', 'طعام جديد', 'ماكروز', 'macros', 'مكونات الطعام', 'سعرات'],
+    '6.4': ['مجموعات الطعام', 'food groups', 'مجموعة غذائية'],
+    '6.5': ['حالات مرضية', 'امراض', 'medical cases', 'مرض العميل', 'حالة صحية'],
+    '7.1': ['خطة مقاومة', 'تمارين مقاومة', 'حديد', 'resistance plan', 'خطة تمرين حديد', 'جداول المقاومة'],
+    '7.2': ['خطة فتنس', 'كارديو', 'fitness plan', 'خطة لياقة'],
+    '7.3': ['موبيليتي', 'اطالة', 'مرونة', 'mobility plan', 'تمارين حركة'],
+    '7.4': ['فلاتر الخطط', 'قوائم الخطط', 'plan lists', 'filters للخطط'],
+    '7.5': ['اصابات', 'اصابة', 'injures', 'injury', 'اصابات العميل'],
+    '7.6': ['مكتبة التمارين', 'التمارين', 'exercises library', 'اضافة تمرين', 'كتالوج التمارين', 'exercise library'],
+    '7.7': ['اعدادات التمارين', 'workout settings', 'default reps', 'التكرارات الافتراضية'],
+    '7.8': ['تاجات التمرين', 'workout tags', 'تاج الخطة'],
+    '8.1': ['بيانات التطبيق', 'ستوريز', 'سلايدر', 'مقالات', 'اشعارات التطبيق', 'app data', 'stories', 'sliders', 'articles'],
+    '8.2': ['تحديات', 'تحدي', 'challenges', 'انشاء تحدي', 'challenge'],
+    '9.1': ['عادات', 'عادة', 'habits', 'انشاء عادة', 'habit'],
+    '9.2': ['قوائم العادات', 'habit lists', 'قائمة عادات', 'تجميع العادات'],
+    '10.1': ['اعضاء الفريق', 'الفريق', 'team members', 'اضافة مدرب', 'اضافة موظف', 'تيم'],
+    '10.2': ['صلاحيات', 'ادوار', 'roles', 'permissions', 'صلاحيات الفريق'],
+    '10.3': ['انتاجية الفريق', 'team productivity', 'تقرير الموظفين', 'اداء الفريق'],
+    '10.4': ['معلومات النشاط', 'بيانات البزنس', 'business information', 'اسم النشاط', 'لوجو', 'logo'],
+    '10.5': ['فروع', 'فرع', 'branches', 'branch'],
+    '10.6': ['ثيم', 'قالب المستندات', 'theme editor', 'تصميم الفواتير', 'غلاف', 'طباعة المستندات'],
+    '10.7': ['اونبوردينج', 'onboarding', 'اسئلة البداية', 'بيانات النشاط بالاونبوردينج'],
+    '10.8': ['ملاحظات الخطط', 'plan notes', 'ملاحظات الدايت'],
+    '10.9': ['اشعارات الفريق', 'user notifications', 'اشعارات المستخدمين'],
+    '10.10': ['تراكر', 'target', 'هدف المياه', 'user tracker', 'مياه العميل'],
+    '10.11': ['بايلي', 'billing', 'اشتراكي بفيت اكسبرت', 'فاتورة فيت اكسبرت', 'طرق الدفع', 'سجل الدفع'],
+    '10.12': ['مستخدمين التطبيق', 'mobile active users', 'customers report', 'المستخدمين النشطين'],
+    '11.1': ['تقارير', 'reports', 'شاشات التقارير', 'تقارير العملاء'],
+    '11.2': ['تقارير عامة', 'general reports', 'الحالات المرضية تقرير'],
+    '11.3': ['تقارير النظام', 'system reports', 'system report'],
+    '12.1': ['اعدادات التطبيق', 'app settings', 'صفحة التطبيق'],
+    '13': ['عن النسخة', 'about this edition', 'الاصدار', 'about']
+  };
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  }
+
+  function tokens(s) {
+    var n = norm(s);
+    if (!n) return [];
+    var out = [];
+    n.split(' ').forEach(function (t) {
+      if (!t || t.length < 2) return;
+      if (EN_STOP.has(t) || AR_STOP.has(t)) return;
+      if (/^ال/.test(t) && t.length > 4) {
+        var b = t.slice(2);
+        if (b.length < 2 || EN_STOP.has(b) || AR_STOP.has(b)) return;
+        out.push(b);
+        return;
+      }
+      out.push(t);
+    });
+    return out;
+  }
+
+  function expand(ts) {
+    var set = new Set();
+    ts.forEach(function (t) {
+      set.add(t);
+      if (ALIAS[t]) set.add(ALIAS[t]);
+      if (/^(و|ب|ل|ك|ف)/.test(t) && t.length > 4) set.add(t.slice(1));
+      if (/ies$/.test(t)) set.add(t.slice(0, -3) + 'y');
+      if (/es$/.test(t)) set.add(t.slice(0, -2));
+      if (/s$/.test(t) && t.length > 3) set.add(t.slice(0, -1));
+    });
+    return Array.from(set);
+  }
+
+  function stem(t) {
+    if (/ies$/.test(t) && t.length > 4) return t.slice(0, -3) + 'y';
+    if (/(ses|xes|ches|shes)$/.test(t)) return t.slice(0, -2);
+    if (/s$/.test(t) && !/ss$/.test(t) && t.length > 3) return t.slice(0, -1);
+    return t;
+  }
+
+  function uniq(a) { return Array.from(new Set(a)); }
+
+  function tokList(s) {
+    var out = [];
+    tokens(s).forEach(function (t) { var st = stem(t); if (st) out.push(st); });
+    return out;
+  }
+
+  function build(chunks) {
+    var docs = chunks.map(function (c) {
+      var arTerms = (AR_TERMS[c.n] || []).map(function (x) {
+        var toks = tokList(x);
+        return { toks: toks, phrase: toks.length > 1 };
+      }).filter(function (g) { return g.toks.length; });
+      return {
+        c: c,
+        head: uniq(tokList(c.title + ' ' + (c.chapter || '') + ' ' + (c.label || ''))),
+        sum: uniq(tokList(c.summary || '')),
+        body: uniq(tokList(c.text || '')),
+        gloss: arTerms
+      };
+    });
+
+    var N = docs.length, df = {}, gdf = {};
+    docs.forEach(function (d) {
+      var seen = {};
+      d.head.concat(d.sum).concat(d.body).forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } });
+      d.gloss.forEach(function (g) { g.toks.forEach(function (t) { gdf[t] = (gdf[t] || 0) + 1; }); });
+    });
+    function idf(t) { return Math.log(1 + N / (1 + (df[t] || 0))); }
+    function gidf(t) { return Math.log(1 + N / (1 + (gdf[t] || 0))); }
+    return { docs: docs, idf: idf, gidf: gidf };
+  }
+
+  function seqIn(hay, needle) {
+    if (needle.length > hay.length) return false;
+    for (var i = 0; i <= hay.length - needle.length; i++) {
+      var ok = true;
+      for (var j = 0; j < needle.length; j++) { if (hay[i + j] !== needle[j]) { ok = false; break; } }
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  function score(index, qNorm, qToks, qSeq) {
+    var out = [];
+    var numHit = qNorm.match(/\b(\d{1,2})\.(\d{1,2})\b/);
+    index.docs.forEach(function (d) {
+      var s = 0, why = [];
+      qToks.forEach(function (t) {
+        if (d.head.indexOf(t) > -1) { s += 1.0 * index.idf(t); why.push('h:' + t); }
+        else if (d.sum.indexOf(t) > -1) { s += 0.55 * index.idf(t); why.push('s:' + t); }
+        else if (d.body.indexOf(t) > -1) { s += 0.22 * index.idf(t); why.push('b:' + t); }
+      });
+      d.gloss.forEach(function (g) {
+        if (g.phrase) {
+          if (seqIn(qSeq, g.toks)) { var w = 0; g.toks.forEach(function (t) { w += index.gidf(t); }); s += 1.2 * w; why.push('gp:' + g.toks.join('-')); }
+        } else {
+          var t0 = g.toks[0];
+          if (qToks.indexOf(t0) > -1) { s += 1.0 * index.gidf(t0); why.push('gt:' + t0); }
+          else if (/[\u0600-\u06FF]/.test(t0) && t0.length >= 4) {
+            for (var i = 0; i < qToks.length; i++) {
+              var q = qToks[i];
+              if (q.length >= 4 && (t0.indexOf(q) === 0 || q.indexOf(t0) === 0)) { s += 0.5 * index.gidf(t0); why.push('gf:' + t0); break; }
+            }
+          }
+        }
+      });
+      if (numHit && d.c.n === numHit[1] + '.' + numHit[2]) { s += 6; why.push('num'); }
+      if (s > 0) out.push({ chunk: d.c, score: Math.round(s * 100) / 100, why: why });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+
+  var MIN_SCORE = 2.2;
+
+  function retrieve(chunks, question, opts) {
+    opts = opts || {};
+    var index = build(chunks);
+    var qNorm = ' ' + norm(question) + ' ';
+    var qSeq = tokList(question);
+    var qToks = uniq(qSeq.concat(expand(tokens(question))));
+    var ranked = score(index, qNorm, qToks, qSeq);
+    var top = ranked.slice(0, opts.k || 4);
+    var best = top.length ? top[0].score : 0;
+    return {
+      hits: top,
+      best: best,
+      covered: best >= (opts.min || MIN_SCORE),
+      near: ranked.slice(0, 3)
+    };
+  }
+
+  return { retrieve: retrieve, norm: norm, tokens: tokens, MIN_SCORE: MIN_SCORE, AR_TERMS: AR_TERMS };
+});
+</script>
+<script>(function () {
+  'use strict';
+
+  var API = window.FX_API || 'https://fitxpert-bot.abd88926.workers.dev';
+  var chat = document.getElementById('chat');
+  var input = document.getElementById('q');
+  var sendBtn = document.getElementById('send');
+  var sheet = document.getElementById('sheet');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetBody = document.getElementById('sheetBody');
+  var GUIDE = window.FX_GUIDE || [];
+  var busy = false;
+
+  var STARTERS = [
+    { ar: 'كيف أضيف عميل جديد؟', en: 'How do I add a new client?' },
+    { ar: 'كيف أنشئ باقة تدريب؟', en: 'How do I create a package?' },
+    { ar: 'كيف أرسل فاتورة للعميل؟', en: 'How do I send an invoice?' },
+    { ar: 'كيف أبني خطة دايت؟', en: 'How do I build a diet plan?' },
+    { ar: 'كيف أعمل فورم تشيك إن؟', en: 'How do I create a check-in form?' },
+    { ar: 'وين أشوف التقارير المالية؟', en: 'Where are the financial reports?' }
+  ];
+
+  function isAr(s) { return /[\u0600-\u06FF]/.test(s || ''); }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  function mdLite(text) {
+    var lines = esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').split('\n');
+    var html = '', list = null;
+    function close() { if (list) { html += '</' + list + '>'; list = null; } }
+    lines.forEach(function (l) {
+      var t = l.trim();
+      if (!t) { close(); return; }
+      var m = t.match(/^(\d+)[.)]\s+(.*)$/);
+      if (m) { if (list !== 'ol') { close(); html += '<ol>'; list = 'ol'; } html += '<li>' + m[2] + '</li>'; return; }
+      var b = t.match(/^[-•*]\s+(.*)$/);
+      if (b) { if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; } html += '<li>' + b[1] + '</li>'; return; }
+      close();
+      html += '<p>' + t + '</p>';
+    });
+    close();
+    return html;
+  }
+
+  function findChunk(n) {
+    for (var i = 0; i < GUIDE.length; i++) if (GUIDE[i].n === n) return GUIDE[i];
+    return null;
+  }
+
+  function openSection(n) {
+    var c = findChunk(n);
+    if (!c) return;
+    sheetTitle.textContent = c.n + '  ' + c.title;
+    sheetBody.innerHTML = '<h4>' + esc(c.chapter) + ' · ' + esc(c.n) + '</h4>' + esc(c.text || c.summary);
+    sheet.classList.add('on');
+  }
+  document.getElementById('sheetClose').addEventListener('click', function () { sheet.classList.remove('on'); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
+
+  function scrollDown() { requestAnimationFrame(function () { chat.scrollTop = chat.scrollHeight; }); }
+
+  function addUser(text) {
+    var d = document.createElement('div');
+    d.className = 'msg me';
+    if (isAr(text)) d.setAttribute('dir', 'rtl');
+    d.textContent = text;
+    chat.appendChild(d); scrollDown();
+  }
+
+  function addTyping() {
+    var d = document.createElement('div');
+    d.className = 'typing';
+    d.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(d); scrollDown();
+    return d;
+  }
+
+  function addBot(html, opts) {
+    opts = opts || {};
+    var d = document.createElement('div');
+    d.className = 'msg bot' + (opts.cls ? ' ' + opts.cls : '');
+    if (opts.ar) d.setAttribute('dir', 'rtl');
+    var inner = '';
+    if (opts.tag) inner += '<span class="tagline">' + esc(opts.tag) + '</span>';
+    inner += '<div class="answer">' + html + '</div>';
+    if (opts.sources && opts.sources.length) {
+      inner += '<div class="sources">';
+      opts.sources.forEach(function (s, i) {
+        inner += '<span class="src" data-n="' + esc(s.n) + '"><b>' + esc(s.n) + '</b> ' + esc(s.title) + '</span>';
+      });
+      inner += '</div>';
+    }
+    d.innerHTML = inner;
+    d.querySelectorAll('.src').forEach(function (el) {
+      el.addEventListener('click', function () { openSection(el.getAttribute('data-n')); });
+    });
+    chat.appendChild(d); scrollDown();
+    return d;
+  }
+
+  function emptyState() {
+    chat.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'empty';
+    wrap.innerHTML =
+      '<div class="hello">' +
+        '<h3>أهلاً 👋 أنا مساعد دليل FitXpert</h3>' +
+        '<p class="ar">اسألني عن أي شاشة أو خطوة في لوحة المدرب، وأنا أجاوب من الدليل نفسه وأقول لك من أي قسم.</p>' +
+        '<p>Ask me about any screen or step in the coach dashboard. I answer from the guide and show the section it came from.</p>' +
+      '</div>' +
+      '<div class="chips">' + STARTERS.map(function (s, i) {
+        return '<button class="chip" data-i="' + i + '"><span class="ic">▸</span><span>' + esc(s.ar) + '<span class="en">' + esc(s.en) + '</span></span></button>';
+      }).join('') + '</div>';
+    chat.appendChild(wrap);
+    wrap.querySelectorAll('.chip').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var s = STARTERS[+el.getAttribute('data-i')];
+        ask(isAr(s.ar) ? s.ar : s.en);
+      });
+    });
+  }
+
+  function notCovered(question, res) {
+    var ar = isAr(question);
+    var near = (res.near || []).filter(function (h) { return h.score >= 4; }).slice(0, 2);
+    var html = '';
+    if (ar) {
+      html = '<p><b>الدليل ما بيغطي هالموضوع.</b></p><p>سؤالك مش موجود في دليل المدرب، وما بدي أخمّن. جرّب تسأل عن شاشة أو خطوة ثانية، أو اكتب اسم القسم.</p>';
+      if (near.length) html += '<p>أقرب شي في الدليل:</p>';
+    } else {
+      html = '<p><b>The guide doesn\'t cover that.</b></p><p>That isn\'t in the coach guide, and I won\'t guess. Try asking about another screen or step, or name the section.</p>';
+      if (near.length) html += '<p>Closest the guide gets:</p>';
+    }
+    addBot(html, {
+      ar: ar, cls: 'notcovered', tag: ar ? 'غير موجود في الدليل' : 'Not in the guide',
+      sources: near.map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; })
+    });
+  }
+
+  function callAPI(question, hits) {
+    var payload = {
+      q: question,
+      lang: isAr(question) ? 'ar' : 'en',
+      hits: hits.map(function (h) {
+        return { n: h.chunk.n, title: h.chunk.title, path: h.chunk.chapter + ' > ' + h.chunk.n + ' ' + h.chunk.title, text: String(h.chunk.text || '').slice(0, 2600) };
+      })
+    };
+    var c = new AbortController();
+    var tm = setTimeout(function () { c.abort(); }, 25000);
+    return fetch(API, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload), signal: c.signal
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).finally(function () { clearTimeout(tm); });
+  }
+
+  function ask(text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true; sendBtn.disabled = true;
+    if (chat.querySelector('.empty')) chat.innerHTML = '';
+    addUser(text);
+    input.value = ''; input.style.height = 'auto';
+    var t = addTyping();
+
+    var res = FXCore.retrieve(GUIDE, text);
+
+    if (!res.covered) {
+      t.remove(); busy = false; sendBtn.disabled = false;
+      notCovered(text, res);
+      return;
+    }
+
+    callAPI(text, res.hits).then(function (j) {
+      t.remove();
+      var ar = isAr(text) || j.lang === 'ar';
+      if (j && j.covered === false) {
+        notCovered(text, res);
+        return;
+      }
+      var answer = (j && j.answer || '').trim();
+      if (!answer) throw new Error('empty');
+      var used = (j.sections || []).map(function (n) { return String(n); });
+      var sources = res.hits
+        .filter(function (h) { return !used.length || used.indexOf(h.chunk.n) > -1; })
+        .map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
+      if (!sources.length) sources = res.hits.slice(0, 2).map(function (h) { return { n: h.chunk.n, title: h.chunk.title }; });
+      addBot(mdLite(answer), { ar: ar, sources: sources });
+    }).catch(function () {
+      t.remove();
+      var ar = isAr(text);
+      var top = res.hits[0];
+      var msg = ar
+        ? '<p><b>ما قدرت أوصل لخدمة الإجابة هلأ.</b> بس الدليل فيه هالقسم عن سؤالك:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>'
+        : '<p><b>I couldn\'t reach the answer service just now.</b> The guide does cover this in:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>';
+      addBot(msg, { ar: ar, sources: [{ n: top.chunk.n, title: top.chunk.title }] });
+    }).finally(function () {
+      busy = false; sendBtn.disabled = false; input.focus();
+    });
+  }
+
+  function submit() { ask(input.value); }
+
+  sendBtn.addEventListener('click', submit);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
+  });
+  input.addEventListener('input', function () {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+
+  emptyState();
+  window.FX_ASK = ask; // used by the test harness
+})();
+</script>
+</body>
+</html>
