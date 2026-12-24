@@ -827,8 +827,27 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     'تسجيل': 'login', 'دخول': 'login', 'لوجين': 'login', 'باسورد': 'password',
     'احصائيات': 'widget', 'ويدجت': 'widget', 'ويدجتس': 'widget',
     'بحث': 'search', 'فلتر': 'filter', 'فلاتر': 'filter', 'طباعة': 'print',
-    'دعم': 'support', 'مساعدة': 'help'
+    'دعم': 'support', 'مساعدة': 'help',
+    'خطه': 'plan', 'خطط': 'plan', 'برنامج': 'plan', 'بلان': 'plan', 'خطط': 'plan',
+    'طعام': 'food', 'اطعمه': 'food', 'اكل': 'food', 'فود': 'food',
+    'باقه': 'package', 'باكيج': 'package', 'باكدج': 'package',
+    'فاتوره': 'invoice', 'بيل': 'invoice', 'فواتير': 'invoice',
+    'تمارين': 'exercise', 'تمرينه': 'exercise'
   };
+
+  /* ALIAS keys are matched against normalised tokens, so normalise the keys too. */
+  (function () {
+    var fixed = {};
+    Object.keys(ALIAS).forEach(function (k) {
+      var nk = k.toLowerCase()
+        .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+        .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+        .replace(/[^\p{L}\p{N}]+/gu, '')
+        .trim();
+      if (nk) fixed[nk] = ALIAS[k];
+    });
+    ALIAS = fixed;
+  })();
 
   /* Per-section Arabic + transliterated keywords, so Arabic questions reach English chunks. */
   var AR_TERMS = {
@@ -853,29 +872,29 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     '3.10': ['عميل موقوف', 'عميل منتهي', 'deactivated', 'reactivate', 'اعادة تفعيل عميل', 'عملاء غير نشطين', 'reactivate client'],
     '3.11': ['اعدادات العملاء', 'انواع العملاء', 'client settings', 'ملفات العملاء', 'انواع المكالمات'],
     '3.12': ['مجموعات العملاء', 'جروب عملاء', 'client groups', 'انشاء مجموعة'],
-    '4.1': ['فاتورة', 'فواتير', 'ارسال فاتورة', 'invoice', 'invoices', 'انشاء فاتورة', 'المبالغ غير المدفوعة', 'unpaid', 'send invoice', 'create invoice'],
+    '4.1': ['فاتورة', 'فواتير', 'ارسال فاتورة', 'invoice', 'invoices', 'انشاء فاتورة', 'المبالغ غير المدفوعة', 'unpaid', 'send invoice', 'create invoice', 'فاتوره', 'فاتوره جديده', 'اعمل فاتوره', 'bill', 'new invoice', 'make invoice'],
     '4.2': ['منتجات', 'منتج', 'برودكت', 'products', 'اضافة منتج', 'انشاء منتج'],
     '4.3': ['اشتراكات', 'قائمة الاشتراكات', 'subscriptions', 'استيراد', 'تصدير', 'import', 'export'],
     '4.4': ['تقارير مالية', 'financial reports', 'الارباح', 'الايرادات', 'تحليل مالي', 'الدخل'],
     '4.5': ['محافظ', 'محفظة موبايل', 'mobile wallets', 'فودافون كاش', 'دفع موبايل', 'محافظ الموبايل'],
-    '4.6': ['باقة', 'باقات', 'باكدج', 'packages', 'انشاء باقة', 'باقات التدريب', 'اسعار الباقات', 'create package'],
+    '4.6': ['باقة', 'باقات', 'باكدج', 'packages', 'انشاء باقة', 'باقات التدريب', 'اسعار الباقات', 'create package', 'باقه', 'باقه جديده', 'باكيج', 'package', 'new package', 'add package'],
     '5.1': ['قائمة التشيك ان', 'check-ins', 'شيك ان', 'قائمة المتابعات'],
     '5.2': ['فورم التشيك ان', 'check-in forms', 'انشاء فورم', 'استبيان متابعة', 'نموذج متابعة', 'check-in form', 'checkin form'],
     '5.3': ['اجوبة التشيك ان', 'اجوبة المتابعات', 'check-in answers', 'تصدير الاجوبة'],
     '5.4': ['اسئلة', 'بنك الاسئلة', 'questions', 'انواع الاجوبة', 'انشاء سؤال', 'سؤال جديد'],
     '5.5': ['انواع التشيك ان', 'check-in types', 'نوع متابعة'],
     '5.6': ['ليبل', 'ليبلز', 'labels', 'تصنيف الاسئلة', 'تاجات الفورم'],
-    '6.1': ['دايت', 'خطة غذائية', 'نظام غذائي', 'diet', 'انشاء دايت', 'بناء دايت', 'وجبات', 'meals', 'برنامج غذائي', 'diet plan', 'build diet'],
-    '6.2': ['الاطعمة', 'قاعدة الاطعمة', 'foods', 'food database', 'سعرات الطعام', 'جدول الاكل'],
-    '6.3': ['اضافة طعام', 'create food', 'طعام جديد', 'ماكروز', 'macros', 'مكونات الطعام', 'سعرات'],
+    '6.1': ['دايت', 'خطة غذائية', 'نظام غذائي', 'diet', 'انشاء دايت', 'بناء دايت', 'وجبات', 'meals', 'برنامج غذائي', 'diet plan', 'build diet', 'خطه غذائيه', 'خطه', 'plan', 'make diet'],
+    '6.2': ['الاطعمة', 'قاعدة الاطعمة', 'foods', 'food database', 'سعرات الطعام', 'جدول الاكل', 'اطعمه', 'اكل', 'طعام', 'فود', 'food', 'new food', 'اضيف طعام', 'اضافة طعام'],
+    '6.3': ['اضافة طعام', 'create food', 'طعام جديد', 'ماكروز', 'macros', 'مكونات الطعام', 'سعرات', 'custom food', 'new food', 'food'],
     '6.4': ['مجموعات الطعام', 'food groups', 'مجموعة غذائية'],
     '6.5': ['حالات مرضية', 'امراض', 'medical cases', 'مرض العميل', 'حالة صحية'],
-    '7.1': ['خطة مقاومة', 'تمارين مقاومة', 'حديد', 'resistance plan', 'خطة تمرين حديد', 'جداول المقاومة'],
-    '7.2': ['خطة فتنس', 'كارديو', 'fitness plan', 'خطة لياقة'],
-    '7.3': ['موبيليتي', 'اطالة', 'مرونة', 'mobility plan', 'تمارين حركة'],
+    '7.1': ['خطة مقاومة', 'تمارين مقاومة', 'حديد', 'resistance plan', 'خطة تمرين حديد', 'جداول المقاومة', 'خطه تمرين', 'workout plan', 'خطه', 'plan', 'build workout'],
+    '7.2': ['خطة فتنس', 'كارديو', 'fitness plan', 'خطة لياقة', 'خطه فتنس', 'خطه', 'plan'],
+    '7.3': ['موبيليتي', 'اطالة', 'مرونة', 'mobility plan', 'تمارين حركة', 'خطه موبيليتي', 'خطه', 'plan'],
     '7.4': ['فلاتر الخطط', 'قوائم الخطط', 'plan lists', 'filters للخطط'],
     '7.5': ['اصابات', 'اصابة', 'injures', 'injury', 'اصابات العميل'],
-    '7.6': ['مكتبة التمارين', 'التمارين', 'exercises library', 'اضافة تمرين', 'كتالوج التمارين', 'exercise library'],
+    '7.6': ['مكتبة التمارين', 'التمارين', 'exercises library', 'اضافة تمرين', 'كتالوج التمارين', 'exercise library', 'تمرين', 'تمارين', 'تمرين جديد', 'تمرين مخصص', 'اضيف تمرين', 'custom exercise', 'new exercise', 'add exercise', 'exercise'],
     '7.7': ['اعدادات التمارين', 'workout settings', 'default reps', 'التكرارات الافتراضية'],
     '7.8': ['تاجات التمرين', 'workout tags', 'تاج الخطة'],
     '8.1': ['بيانات التطبيق', 'ستوريز', 'سلايدر', 'مقالات', 'اشعارات التطبيق', 'app data', 'stories', 'sliders', 'articles'],
@@ -942,8 +961,10 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
 
   function stem(t) {
     if (/ies$/.test(t) && t.length > 4) return t.slice(0, -3) + 'y';
-    if (/(ses|xes|ches|shes)$/.test(t)) return t.slice(0, -2);
-    if (/s$/.test(t) && !/ss$/.test(t) && t.length > 3) return t.slice(0, -1);
+    if (/(ses|xes|ches|shes)$/.test(t)) t = t.slice(0, -2);
+    else if (/s$/.test(t) && !/ss$/.test(t) && t.length > 3) t = t.slice(0, -1);
+    /* drop a final e so exercise/exercises, invoice/invoices and package/packages meet */
+    if (/e$/.test(t) && t.length > 4) t = t.slice(0, -1);
     return t;
   }
 
@@ -1022,7 +1043,9 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     return out;
   }
 
-  var MIN_SCORE = 2.2;
+  /* Low enough that a near miss still reaches the model; the model refuses when the
+     sections do not answer. A question with no overlap at all still scores 0. */
+  var MIN_SCORE = 1.2;
 
   function retrieve(chunks, question, opts) {
     opts = opts || {};
@@ -1251,15 +1274,21 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
         return { n: h.chunk.n, title: h.chunk.title, path: h.chunk.chapter + ' > ' + h.chunk.n + ' ' + h.chunk.title, text: String(h.chunk.text || '').slice(0, 2600) };
       })
     };
-    var c = new AbortController();
-    var tm = setTimeout(function () { c.abort(); }, 25000);
-    return fetch(API, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload), signal: c.signal
-    }).then(function (r) {
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.json();
-    }).finally(function () { clearTimeout(tm); });
+    function once() {
+      var c = new AbortController();
+      var tm = setTimeout(function () { c.abort(); }, 14000);
+      return fetch(API, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload), signal: c.signal
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).finally(function () { clearTimeout(tm); });
+    }
+    /* one retry after a short pause, so a single 503 does not reach the user */
+    return once().catch(function () {
+      return new Promise(function (ok) { setTimeout(ok, 700); }).then(once);
+    });
   }
 
   function ask(text) {
@@ -1299,11 +1328,10 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     }).catch(function () {
       t.remove();
       var ar = isAr(text);
-      var top = res.hits[0];
       var msg = ar
-        ? '<p><b>ما قدرت أوصل لخدمة الإجابة هلأ.</b> بس الدليل فيه هالقسم عن سؤالك:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>'
-        : '<p><b>I couldn\'t reach the answer service just now.</b> The guide does cover this in:</p><p>' + esc(String(top.chunk.text || '').slice(0, 700)) + '…</p>';
-      addBot(msg, { ar: ar, sources: [{ n: top.chunk.n, title: top.chunk.title }], videos: videosFor([top.chunk.n]) });
+        ? '<p>ما قدرت أوصل لخدمة الإجابة دلوقتي. جرّب تسألني تاني بعد شوي.</p>'
+        : '<p>I couldn\'t reach the answer service just now. Please try again in a moment.</p>';
+      addBot(msg, { ar: ar });
     }).finally(function () {
       busy = false; sendBtn.disabled = false; input.focus();
     });
