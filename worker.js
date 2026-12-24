@@ -20,6 +20,8 @@ const ORIGIN_OK = [
 ];
 
 let MODEL = null;
+let MODEL_LIST = [];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SYSTEM = `You are the FitXpert Coach Guide assistant. Coaches ask you how to do things in the FitXpert coaching dashboard.
 
@@ -73,13 +75,19 @@ async function listModels(key) {
     .filter((n) => /gemini/.test(n) && /flash/.test(n));
 }
 
-async function pickModel(key) {
-  if (MODEL) return MODEL;
-  const names = await listModels(key);
-  if (!names.length) throw new Error('no model');
-  names.sort((a, b) => versionScore(b) - versionScore(a));
-  MODEL = names[0];
-  return MODEL;
+async function pickModels(key, want) {
+  if (!MODEL_LIST.length) {
+    const names = await listModels(key);
+    if (!names.length) throw new Error('no model');
+    names.sort((a, b) => versionScore(b) - versionScore(a));
+    MODEL_LIST = names.slice(0, Math.max(3, want));
+  }
+  return MODEL_LIST.slice(0, want);
+}
+
+function retryable(err) {
+  const st = err && err.status;
+  return !st || st === 408 || st === 429 || st === 500 || st === 502 || st === 503 || st === 504;
 }
 
 function buildBody(q, hits, lang) {
@@ -174,28 +182,31 @@ export default {
     if (!q || !hits.length) return json({ error: 'need q and hits' }, 400, headers);
 
     try {
-      const model = await pickModel(env.GEMINI_API_KEY);
-      let raw;
-      try {
-        raw = await callGemini(env.GEMINI_API_KEY, model, buildBody(q, hits, lang));
-      } catch (e) {
-        if (e.status === 400 || e.status === 404) {
-          MODEL = null;
-          const alt = await pickModel(env.GEMINI_API_KEY);
-          raw = await callGemini(env.GEMINI_API_KEY, alt, buildBody(q, hits, lang));
-          const parsed = parseAnswer(raw);
-          return json(Object.assign({ model: alt, lang }, parsed), 200, headers);
-        }
-        throw e;
-      }
-      const parsed = parseAnswer(raw);
-      // keep only sections we actually supplied
+      const models = await pickModels(env.GEMINI_API_KEY, 3);
+      const body = buildBody(q, hits, lang);
       const allowed = new Set(hits.map((h) => h.n));
-      parsed.sections = parsed.sections.filter((n) => allowed.has(n));
-      return json(Object.assign({ model, lang }, parsed), 200, headers);
+      let last = null;
+      for (let i = 0; i < models.length; i++) {
+        // two tries on the first model, then one try on each fallback
+        const attempts = i === 0 ? 2 : 1;
+        for (let a = 0; a < attempts; a++) {
+          try {
+            const raw = await callGemini(env.GEMINI_API_KEY, models[i], body);
+            const parsed = parseAnswer(raw);
+            parsed.sections = parsed.sections.filter((n) => allowed.has(n));
+            MODEL = models[i];
+            return json(Object.assign({ model: models[i], lang }, parsed), 200, headers);
+          } catch (e) {
+            last = e;
+            if (!retryable(e)) break;              // this model rejected the request: move on
+            if (a + 1 < attempts) await sleep(e.status === 429 ? 800 : 300);
+          }
+        }
+      }
+      const status = last && last.status === 429 ? 429 : 502;
+      return json({ error: 'upstream', detail: String((last && last.message) || last || 'no model').slice(0, 200) }, status, headers);
     } catch (e) {
-      const status = e.status === 429 ? 429 : 502;
-      return json({ error: 'upstream', detail: String(e.message || e).slice(0, 300) }, status, headers);
+      return json({ error: 'upstream', detail: String(e.message || e).slice(0, 200) }, 502, headers);
     }
   }
 };
