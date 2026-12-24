@@ -1094,25 +1094,32 @@ window.FX_PLAYLIST = 'PLO3adCrQtGBTbWtYg1-A86tQcToaxzHK2';</script>
     return 'https://www.youtube.com/watch?v=' + v.id + (PLAYLIST ? '&list=' + PLAYLIST : '');
   }
 
-  /* Videos whose sections overlap the answer's sections. Most specific first, max 2. */
+  /* Videos for the answer's sections. ns[0] is the answer's main section, so videos
+     covering it win; a video that leads with it beats one that only touches it. Max 2. */
   function videosFor(ns) {
     var set = {};
     (ns || []).forEach(function (n) { set[String(n)] = 1; });
+    var primary = (ns || []).length ? String(ns[0]) : '';
     var out = [];
     VIDEOS.forEach(function (v) {
       if (!v.sections || !v.sections.length) return;
       var hits = v.sections.filter(function (s) { return set[s]; });
       if (!hits.length) return;
-      out.push({ v: v, hits: hits.length });
+      out.push({
+        v: v,
+        hits: hits.length,
+        covers: v.sections.indexOf(primary) > -1 ? 1 : 0,
+        lead: v.sections[0] === primary ? 1 : 0
+      });
     });
-    var top = (ns || []).length ? String(ns[0]) : '';
-    out.forEach(function (o) { o.top = o.v.sections.indexOf(top) > -1 ? 1 : 0; });
-    out.sort(function (a, b) {
+    var pool = out.filter(function (o) { return o.covers; });
+    if (!pool.length) pool = out;
+    pool.sort(function (a, b) {
       if (b.hits !== a.hits) return b.hits - a.hits;
-      if (b.top !== a.top) return b.top - a.top;
+      if (b.lead !== a.lead) return b.lead - a.lead;
       return a.v.sections.length - b.v.sections.length;
     });
-    return out.slice(0, 2).map(function (o) { return o.v; });
+    return pool.slice(0, 2).map(function (o) { return o.v; });
   }
 
   function videoLink(v, ar) {
